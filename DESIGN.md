@@ -1,42 +1,50 @@
 # YGE design system
 
-White frames floating on a deep forest backdrop, lit by a soft lime glow. The reference was a Pinterest hero (pixel-one.com, "Augment"). Tokens live in `app/tokens.css`, base rules in `app/base.css` and components in `app/globals.css`.
+The site is drawn from the business itself. YGE runs buildings, so the signature is a blueprint-style line drawing of an institutional site, with each service lighting up its own part of it in safety yellow. The references were Soltera (wind energy), Daylight (home solar) and a prop-trading site: each draws its visuals from its own trade. There are no photographs, by request. Tokens live in `app/tokens.css`, base rules in `app/base.css` and components in `app/globals.css`.
 
 ## Colour
-Every colour is a token.
-- `paper`: mint white, the page. `paper-2`/`paper-3`: hover and track fills.
-- `cotton`: white, frames, cards and fields.
-- `ink`: forest green, text and the primary button.
-- `muted`: grey green, secondary text.
-- `rule`/`rule-2`: hairlines.
-- `board`: deep forest backdrop (hero band, about, closing band, footer), with a teal bloom.
-- `accent` and `glow`: lime. Used for the glow, the dot on the primary button, focus rings on fields and the service icon tiles. Never as text on white.
+- `paper`: warm stone white, the page. `paper-2`/`paper-3`: fills and the shaded faces of the drawing.
+- `cotton`: near white, for cards, fields and the lit faces of the drawing.
+- `ink`: graphite, for text, lines and the primary button.
+- `muted`: secondary text and the soft half of opener paragraphs.
+- `accent`/`accent-2`: safety yellow, the colour of hi-vis vests and hard hats. Used for the lit zone, the label squares, link underlines, field focus and the primary button on graphite. Never as text on white.
+- `plan`: pale blueprint blue, the backdrop of the hero and drawing panels, with a faint 48px drafting grid (`.plan-panel`).
+- `board`: graphite, for the closing band and the footer.
 
 ## Type
-Geist only. Headings at weight 500 with tight tracking (-0.035em); body at 400. Labels are sentence case and untracked. Figures use `.num`.
+Archivo only, using its width axis. Display headings run at 112 to 125% width. The hero headline is uppercase at 125% width (`.hero-h1`). The giant "YUVA GLOBAL" wordmark (`.wordmark`) is decorative and hidden from screen readers. Body text is at normal width. Labels (`.tag`) are a yellow square plus sentence-case text, never tracked capitals.
 
-## Surfaces
-- `.sheet`: the white frame, 32px radius, deep soft shadow. Hero, closing band, form panels, dropdowns. Inside a `.board` it resets to ink on white.
-- `.stock`: a white card with a hairline border and 22px radius. `a.stock` lifts on hover.
-- `.grid-hair`: one rounded panel split by 1px rules. Used for credentials, services, steps, stats and offices.
-- `.glow`: the lime light inside a frame. It drifts slowly (16s) and stops under reduced motion.
-- `.board`: the forest band. `.desk`: a pale mint band.
-- `.groove`: a pill track for tabs.
+## The site plan (`components/BuildingPlan.tsx`)
+An isometric SVG built from boxes:
+- a four-storey block (lobby and canteen on the ground floor, two office floors, an IT floor, rooftop plant)
+- an event hall
+- a gate booth with a boom barrier
+- a delivery van
+- the forecourt and the grounds
+
+`zoneFor(slug)` maps each service to its zone, and `active` lights that zone. It appears in three places:
+- **Home hero:** drawn line by line on load, standing in front of the wordmark.
+- **Home services:** `ServicesPlan` shows the list beside the plan. Hover lights a zone, and it steps through the services on its own until someone interacts.
+- **Service page heroes:** that service's zone is lit.
+
+## Layout
+- **Section openers** use the Soltera pattern: a `.tag` on the left, and on the right a large two-tone `.opener` paragraph whose second sentence is muted.
+- **Hero and service heroes** are blueprint panels with rounded bottom corners, pulled up under the floating pill nav.
+- **Steps** are a horizontal snap rail (`.rail`).
 
 ## Controls
-- `.btn` is a 48px pill. `.btn-primary`: forest with a lime dot, one per screen. `.btn-quiet`: white with a hairline. `.btn-on-dark`: lime, only on the forest.
-- `.field`: 48px, hairline border, lime focus ring.
-- `.tab[aria-current=page]`: a forest pill inside the track.
-- The nav is a floating white pill, sticky, 12px from the top. On the home page the hero band runs up behind it.
+- `.btn-primary`: a graphite pill with a round white arrow cap. The cap turns yellow on hover. On graphite the colours invert.
+- `.btn-quiet`: a hairline pill.
+- `.field`: hairline border, yellow focus ring.
+- The nav swaps its phone number for the quote button after the first screen.
+
+## Motion
+- Wordmark letters rise in sequence on load.
+- The plan draws its lines and then fills.
+- Hero copy rises in.
+- The service zone fills cross-fade.
+
+All of it is off under reduced motion, and all content is visible with scripting off.
 
 ## Logo
-Use the brand-kit files in `public/brand/`, never recoloured: the horizontal lockup in the nav, the primary seal at 120px or more in the hero, and the reversed seal on the forest.
-
-## Rules
-No photographs except product shots, no illustrations, no invented figures, logos or testimonials. Motion follows the reference video:
-- On load, the hero headline arrives word by word (fade, un-blur, rise), and the rest of the hero follows.
-- The lime glow drifts slowly inside frames.
-- On the home page the statement frame pins under the nav on large screens. As you scroll, the lime spreads through it and its words light up in order (`components/Statement.tsx`).
-- Past the first screen, the nav swaps the phone number for the quote button.
-- On hover, the primary button's lime dot swells.
-All of it is off under reduced motion, and all content is visible with scripting off.
+Brand-kit files from `public/brand/`, never recoloured: the horizontal lockup in the nav and the reversed seal in the footer.

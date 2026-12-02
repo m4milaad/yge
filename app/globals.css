@@ -1,6 +1,6 @@
-/* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: custom (by request: the Pinterest "Augment" hero as reference) · redesign: full · job: hire · hero: Frame (white frame floating on a forest backdrop) · nav: floating pill · footer: forest mast · imagery: none · signature: the hero frame lit by a slow lime glow, its credentials set in a hairline grid
- * axes: forest/lime/Geist · posture: calm, precise · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a green B2B look is common; the real credentials in the hairline grid and the YGE seal keep it this company's page */
+/* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: custom (by request: Soltera, Daylight and a prop-trading site as references, tailored to the business) · redesign: full · job: hire · hero: Wordmark over the plan (a giant YUVA GLOBAL behind a line drawing of the site YGE runs) · nav: pill bar on the hero · footer: graphite mast · imagery: drawn (isometric site plan, no photos by request) · signature: the site plan whose zones light up in safety yellow, one per service
+ * axes: stone/graphite/safety-yellow/Archivo Expanded · posture: calm, technical · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: R, the plan is one drawing reused at three scales; the zone lighting changes what it says each time */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -9,47 +9,50 @@
   html { scroll-behavior: smooth; }
   body { font-size: 1.0625rem; --display-weight: 500; }
   h1, h2, h3 { letter-spacing: var(--tracking-display); color: inherit; }
-  h1 { line-height: 1.02; }
-  h3 { letter-spacing: -0.015em; }
+  h1, h2 { font-stretch: 112%; }
+  h1 { line-height: 0.98; }
+  h3 { letter-spacing: -0.01em; }
 }
 
 @layer components {
-  /* Layout */
   .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
   .section { padding-block: var(--section-gap-s); }
 
-  /* Surfaces. Names kept from the old system so every page picks them up. */
+  /* Surfaces (names kept from the earlier systems so every page follows) */
   .desk { background-color: var(--color-desk); }
   .stock {
     background-color: var(--color-cotton);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-stock);
-    box-shadow: var(--shadow-stock);
   }
   .sheet {
     background-color: var(--color-cotton);
-    border-radius: var(--radius-sheet);
-    box-shadow: var(--shadow-sheet);
+    border-radius: var(--radius-stock);
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink);
   }
-  /* The forest backdrop: deep green with a teal bloom, like the light behind the hero frame. */
-  .board {
-    background-color: var(--color-board);
-    background-image:
-      radial-gradient(60% 70% at 50% 0%, color-mix(in oklab, var(--color-board-2) 85%, transparent), transparent 70%),
-      radial-gradient(40% 50% at 100% 100%, color-mix(in oklab, var(--color-board-2) 50%, transparent), transparent 70%);
-    color: var(--color-board-type);
-  }
+  .board { background-color: var(--color-board); color: var(--color-board-type); }
   .board :focus-visible { outline-color: var(--color-accent); }
   .groove {
     background-color: var(--color-paper-2);
     border-radius: var(--radius-groove);
-    box-shadow: var(--shadow-groove);
+    box-shadow: inset 0 0 0 1px var(--color-rule);
   }
-  a.stock { transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-  a.stock:hover { box-shadow: var(--shadow-stock-lift); border-color: var(--color-rule-2); transform: translateY(-2px); }
-  a.stock:active { box-shadow: var(--shadow-stock); transform: none; }
+  a.stock { transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+  a.stock:hover { border-color: var(--color-ink); transform: translateY(-2px); }
+  a.stock:active { transform: none; }
 
-  /* The hairline grid: one rounded panel split by 1px rules (credentials, services, steps). */
+  /* The blueprint panel: pale sky with a faint drafting grid */
+  .plan-panel {
+    background-color: var(--color-plan);
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-cotton) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-cotton) 45%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+  }
+
+  /* Hairline grid panel */
   .grid-hair {
     display: grid;
     gap: 1px;
@@ -62,23 +65,11 @@
   .board .grid-hair { background-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); border-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); }
   .board .grid-hair > * { background-color: var(--color-board); }
 
-  /* Lime glow: the light inside the frame. Drifts slowly; still under reduced motion. */
-  .glow { position: relative; isolation: isolate; overflow: hidden; }
-  .glow::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -30% -10% auto -10%;
-    height: 85%;
-    background: radial-gradient(50% 55% at 40% 45%, color-mix(in oklab, var(--color-glow) 80%, transparent), transparent 70%),
-                radial-gradient(35% 45% at 75% 35%, color-mix(in oklab, var(--color-glow) 45%, transparent), transparent 70%);
-    filter: blur(8px);
-    animation: glow-drift 16s var(--ease-in-out) infinite alternate;
-    pointer-events: none;
-  }
-  .glow-soft::before { opacity: 0.55; }
+  /* Small label: a yellow square, then sentence-case text. Used beside section openers. */
+  .tag { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+  .tag::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--color-accent); box-shadow: 0 0 0 1px var(--color-ink); }
 
-  /* Buttons: pills. The primary carries the lime dot. */
+  /* Buttons: graphite pill with a round arrow cap, as on the references */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -88,46 +79,54 @@
     padding: 0 var(--space-lg);
     border-radius: var(--radius-pill);
     font: 500 var(--text-md)/1 var(--font-body);
-    letter-spacing: -0.01em;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
   .btn:active { transform: translateY(1px); }
   .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
   .btn[aria-busy="true"] { cursor: progress; }
   .btn-primary {
+    position: relative;
     background-color: var(--color-ink);
     color: var(--color-board-type);
-    padding-right: var(--space-md);
-    box-shadow: var(--shadow-deep);
+    padding-left: var(--space-lg);
+    padding-right: var(--space-2xs);
   }
   .btn-primary::after {
     content: "";
-    width: 9px;
-    height: 9px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: var(--color-accent);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent);
-    transition: box-shadow var(--dur-short) var(--ease-out);
-  }
-  .btn-primary:hover { background-color: var(--color-ink-2); }
-  .btn-primary::after { transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
-  /* The dot swells into a lime bead on hover, as in the reference. */
-  .btn-primary:hover::after { transform: scale(2.2); box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 30%, transparent); }
-  .btn-quiet {
     background-color: var(--color-cotton);
-    color: var(--color-ink);
-    border-color: var(--color-rule-2);
+    transition: background-color var(--dur-short) var(--ease-out);
   }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    right: 17px;
+    top: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-ink);
+    -webkit-mask: var(--arrow) center / contain no-repeat;
+    mask: var(--arrow) center / contain no-repeat;
+    z-index: 1;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .btn-primary:hover::after { background-color: var(--color-accent); }
+  .btn-primary:hover::before { transform: translateX(2px); }
+  .btn-quiet { background-color: transparent; color: var(--color-ink); border-color: var(--color-rule-2); }
   .btn-quiet:hover { border-color: var(--color-ink); }
   .btn-on-dark { background-color: var(--color-accent); color: var(--color-accent-ink); }
-  .btn-on-dark:hover { background-color: var(--color-glow); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 20%, transparent); }
-  .btn-on-dark:focus-visible { outline-color: var(--color-board-type); }
-  .board .btn-quiet { background-color: transparent; color: var(--color-board-type); border-color: color-mix(in oklab, var(--color-board-type) 30%, transparent); }
+  .btn-on-dark:hover { background-color: var(--color-cotton); }
+  .board .btn-primary { background-color: var(--color-accent); color: var(--color-accent-ink); }
+  .board .btn-primary::after { background-color: var(--color-ink); }
+  .board .btn-primary::before { background-color: var(--color-accent); }
+  .board .btn-quiet { color: var(--color-board-type); border-color: color-mix(in oklab, var(--color-board-type) 30%, transparent); }
   .board .btn-quiet:hover { border-color: var(--color-board-type); }
   .icon-btn {
     display: grid;
@@ -140,20 +139,19 @@
   }
   .icon-btn:hover { background-color: var(--color-paper-2); }
 
-  /* Text links */
   .link {
     color: var(--color-ink);
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: var(--color-rule-2);
+    text-decoration-color: var(--color-accent-2);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.22em;
     transition: text-decoration-color var(--dur-short) var(--ease-out);
   }
   .link:hover { text-decoration-color: var(--color-ink); }
-  .board .link { color: var(--color-board-type); text-decoration-color: color-mix(in oklab, var(--color-board-type) 35%, transparent); }
-  .board .link:hover { text-decoration-color: var(--color-accent); }
+  .board .link { color: var(--color-board-type); text-decoration-color: var(--color-accent); }
+  .board .link:hover { text-decoration-color: var(--color-board-type); }
 
-  /* Fields */
   .field {
     width: 100%;
     min-height: 48px;
@@ -167,12 +165,11 @@
   }
   .field::placeholder { color: var(--color-muted); }
   .field:hover { border-color: var(--color-muted); }
-  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 55%, transparent); }
+  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 60%, transparent); }
   .field[aria-invalid="true"] { border-color: var(--color-error); }
   .field:disabled { opacity: 0.55; cursor: not-allowed; }
   .label { display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-xs); color: var(--color-ink); }
 
-  /* Tabs in a pill track */
   .tab {
     display: inline-flex;
     align-items: center;
@@ -187,99 +184,122 @@
   .tab:hover { color: var(--color-ink); }
   .tab[aria-current="page"] { background-color: var(--color-ink); color: var(--color-board-type); }
 
-  /* Ruled rows */
   .register > * + * { border-top: 1px solid var(--color-rule); }
   .board .register > * + * { border-top-color: color-mix(in oklab, var(--color-board-type) 16%, transparent); }
 
-  /* A white frame on the forest goes back to ink on white. Same specificity as the .board rules, declared later. */
-  .sheet { color: var(--color-ink); }
-  .sheet .grid-hair { background-color: var(--color-rule); border-color: var(--color-rule); }
-  .sheet .grid-hair > * { background-color: var(--color-cotton); }
-  .sheet .btn-quiet { background-color: var(--color-cotton); color: var(--color-ink); border-color: var(--color-rule-2); }
-  .sheet .btn-quiet:hover { border-color: var(--color-ink); }
-  .sheet .link { color: var(--color-ink); text-decoration-color: var(--color-rule-2); }
-  .sheet :focus-visible { outline-color: var(--color-focus); }
-
-  /* Small icon tile for service icons */
   .tile {
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 14px;
-    background: color-mix(in oklab, var(--color-accent) 45%, var(--color-cotton));
+    border-radius: 12px;
+    background: var(--color-paper-2);
     color: var(--color-ink);
   }
 }
 
-/* Frames on the forest (home page). The hero fills the first screen; the statement pins under the nav while its words light up.
-   Only on large, tall screens; elsewhere they simply scroll. */
-.stack-card { position: relative; }
-@media (min-width: 64rem) and (min-height: 44rem) {
-  .stack-card { min-height: calc(100svh - 7rem); }
-  .statement-track { height: 190svh; }
-  .statement-track > .statement { position: sticky; top: 5.5rem; }
+:root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+
+/* The site plan drawing */
+.plan { width: 100%; height: auto; overflow: visible; }
+.plan polygon, .plan polyline {
+  fill: var(--color-cotton);
+  stroke: var(--color-ink);
+  stroke-width: 0.2; /* drawing units: about 1.2px at hero size. Not non-scaling: that breaks the draw-on dashes. */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill 420ms var(--ease-out);
+}
+.plan polyline { fill: none; }
+.plan .f-right { fill: var(--color-paper-2); }
+.plan .f-left { fill: var(--color-paper-3); }
+.plan .f-flat { fill: color-mix(in oklab, var(--color-plan) 55%, var(--color-cotton)); }
+.plan [data-zone="base"] .f-top { fill: var(--color-paper); }
+.plan [data-zone="grounds"] .f-flat { fill: #b8c4a5; stroke: #7d8d73; }
+.plan [data-zone="forecourt"] .f-flat { fill: #c2c2ba; stroke: #92948c; }
+.plan .f-path { fill: #e4ded0; stroke: #a19987; }
+.plan .f-shade { fill: #98aa87; stroke: none; }
+.plan .f-leaf, .plan .f-foliage { fill: #a0b38e; stroke: #70816a; stroke-width: 0.08; }
+.plan .f-foliage { fill: #859d7b; }
+.plan .f-tyre { fill: var(--color-ink); }
+.plan .is-on :is(.f-leaf, .f-foliage, .f-path) { fill: var(--color-accent); }
+.plan .is-on .f-top { fill: var(--color-accent); }
+.plan .is-on .f-right { fill: var(--color-accent-2); }
+.plan .is-on .f-left { fill: color-mix(in oklab, var(--color-accent-2) 80%, var(--color-ink)); }
+.plan .is-on .f-flat { fill: var(--color-cotton); }
+.plan [data-zone="forecourt"].is-on .f-flat, .plan [data-zone="grounds"].is-on .f-flat { fill: var(--color-accent); }
+/* Material and line weights follow the scale of the architectural model. */
+.plan [data-stage="brick"] :is(polygon, polyline) {
+  stroke: #947a6d;
+  stroke-width: 0.095;
+}
+.plan [data-stage="brick"]:not(.is-on) .f-left { fill: #d4aa90; }
+.plan [data-stage="brick"]:not(.is-on) .f-right { fill: #b78d77; }
+.plan [data-stage="glass"]:not(.is-on) .f-flat { fill: #8ba5ac; }
+.plan [data-stage="glass"] polyline { stroke-width: 0.13; }
+.plan [data-stage="frame"] polygon { stroke-width: 0.16; }
+@media (prefers-reduced-motion: no-preference) {
+  .plan-draw .plan-part {
+    animation: site-settle 480ms var(--ease-out) backwards;
+    animation-delay: var(--arrival);
+  }
+  .plan-draw [data-stage="frame"] polygon {
+    stroke-dasharray: 1;
+    animation: frame-trace 520ms ease-out backwards;
+    animation-delay: var(--arrival);
+  }
+  .plan-draw [data-stage="glass"] { animation-name: window-fit; animation-duration: 360ms; }
+  .plan-draw [data-stage="brick"] { animation-duration: 260ms; }
+}
+@keyframes site-settle {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes window-fit {
+  from { opacity: 0; transform: translateY(1.8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes frame-trace {
+  from { stroke-dashoffset: 1; fill-opacity: 0; }
+  to { stroke-dashoffset: 0; fill-opacity: 1; }
 }
 
-/* Headline words arrive one by one: fade, un-blur, rise. Content is visible without the animation. */
-.word { display: inline-block; animation: word-in 900ms var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
-@keyframes word-in { from { opacity: 0; filter: blur(10px); transform: translateY(0.35em); } to { opacity: 1; filter: none; transform: none; } }
+.plan .truck-body { fill: #f4eee2; }
+.plan .truck-side { fill: #d4cabe; }
+.plan .truck-glass { fill: #829fa7; }
+.plan .truck-wheel { fill: #414340; }
+.plan .is-on .truck-body, .plan .is-on .truck-side { fill: var(--color-accent); }
+.plan .boom-arm { stroke: #524e43; stroke-width: 0.55; }
+.plan .boom-stripes { stroke: #e9b649; stroke-width: 0.46; stroke-dasharray: 1.4 1; }
+.hero-h1 { font-stretch: 125%; font-weight: 600; text-transform: uppercase; font-size: clamp(2rem, 3.6vw + 0.5rem, 4rem); line-height: 0.95; letter-spacing: -0.03em; max-width: 14ch; }
 .rise { animation: rise-in 800ms var(--ease-out) both; animation-delay: var(--d, 600ms); }
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-/* The statement: lime spreads through the frame, words light up with scroll progress --p (0 to 1). */
-.statement {
-  --p: 1;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  min-height: calc(100svh - 7rem);
-  padding: var(--space-2xl) var(--gutter);
-  margin-top: var(--space-lg);
-}
-.statement::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -40%;
-  background: radial-gradient(closest-side, var(--color-glow) 55%, color-mix(in oklab, var(--color-glow) 40%, transparent) 80%, transparent);
-  transform: translateY(-20%) scale(calc(0.35 + var(--p) * 1.1));
-  opacity: calc(0.35 + var(--p) * 0.65);
-}
-.statement-text {
-  max-width: 24ch;
-  text-align: center;
-  font-size: var(--text-section);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: var(--tracking-display);
-  text-wrap: balance;
-}
-.statement-word {
-  --w: clamp(0, var(--p) * var(--n) * 1.4 - var(--i), 1);
-  opacity: calc(0.18 + var(--w) * 0.82);
-  filter: blur(calc((1 - var(--w)) * 4px));
+.glass {
+  background-color: color-mix(in oklab, var(--color-cotton) 78%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in oklab, var(--color-cotton) 90%, transparent);
+  border-radius: var(--radius-stock);
 }
 
-/* The forest split panel */
-.panel-dark {
-  background-color: var(--color-board);
-  color: var(--color-board-type);
-  border-radius: var(--radius-sheet);
-  box-shadow: var(--shadow-sheet);
-  border: 1px solid color-mix(in oklab, var(--color-board-type) 10%, transparent);
-  overflow: hidden;
-  margin-top: var(--space-lg);
-}
-.panel-dark .register > * + * { border-top-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); }
+/* Big two-tone opener paragraph: the second sentence steps back */
+.opener { font-size: clamp(1.5rem, 1.4vw + 1rem, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
+.opener .soft { color: var(--color-muted); }
 
-/* Nav action that slides in once the hero is passed */
+/* Service list beside the plan */
+.zone-item { display: flex; align-items: center; gap: var(--space-sm); width: 100%; text-align: left; padding: var(--space-sm) var(--space-md); border-radius: 14px; font-weight: 500; color: var(--color-muted); transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.zone-item::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-rule-2); transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.zone-item:hover, .zone-item[aria-current="true"] { color: var(--color-ink); background-color: var(--color-cotton); }
+.zone-item[aria-current="true"]::before { background-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-ink); }
+
+/* Step rail: horizontal snap */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(88%, 56rem); gap: var(--space-lg); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-xs); }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+/* Nav quote button: swaps in after the first screen (hidden only once the script has run) */
 .nav-cta { transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .js > .nav-cta[data-show="false"] { opacity: 0; transform: translateX(12px); pointer-events: none; }
 
-/* Desktop dropdown (hover and keyboard) */
 .dropdown-menu {
   opacity: 0;
   visibility: hidden;
@@ -289,27 +309,20 @@
 .dropdown:hover > .dropdown-menu,
 .dropdown:focus-within > .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
 
-@keyframes glow-drift {
-  from { transform: translate3d(-4%, 0, 0) scale(1); }
-  to { transform: translate3d(5%, 6%, 0) scale(1.08); }
-}
-
-/* The one reveal: the hero frame rises into place */
-@keyframes sheet-in {
-  from { opacity: 0; transform: translateY(18px) scale(0.985); }
-  to { opacity: 1; transform: none; }
-}
-.sheet-in { animation: sheet-in 700ms var(--ease-out) both; }
-
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 .animate-drawer { animation: drawer-in var(--dur-short) var(--ease-out) both; }
-
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .animate-toast { animation: toast-in var(--dur-short) var(--ease-out) both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.sheet-in { animation: sheet-in 700ms var(--ease-out) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sheet-in, .animate-drawer, .animate-toast, .glow::before, .word, .rise { animation: none; }
-  .statement-word { opacity: 1; filter: none; }
-  .btn, .tab, a.stock, .dropdown-menu { transition-duration: 0.01ms; }
+  .sheet-in, .animate-drawer, .animate-toast, .rise { animation: none; }
+  .plan-draw polygon, .plan-draw polyline { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+  .btn, .tab, a.stock, .dropdown-menu, .plan polygon { transition-duration: 0.01ms; }
 }
+
+/* Keep the camera viewport stable while switching services. */
+.service-model { width: 100%; aspect-ratio: 1.42; overflow: hidden; }
+.service-model :is(canvas, svg) { display: block; width: 100%; height: 100%; }

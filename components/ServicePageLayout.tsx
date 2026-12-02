@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { services, getService, companyInfo, SITE_URL } from '@/data';
 import { JsonLd, ORG_ID, breadcrumbs, faqPage } from './JsonLd';
+import BuildingPlan, { zoneFor } from './BuildingPlan';
 
 export function serviceMetadata(slug: string): Metadata {
   const s = getService(slug);
@@ -39,24 +40,23 @@ export default function ServicePageLayout({ slug }: { slug: string }) {
       <JsonLd data={breadcrumbs([{ name: 'Services', path: '/business-solutions' }, { name: s.title, path: s.link }])} />
       <JsonLd data={faqPage(s.faq)} />
 
-      <section className="desk">
-        <div className="wrap py-10 md:py-14">
-        <nav aria-label="Breadcrumb" className="text-[0.9rem] text-muted">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span className="mx-2" aria-hidden="true">/</span>
-          <Link href="/business-solutions" className="hover:underline">Services</Link>
-        </nav>
-        <div className="sheet mt-6 px-6 py-10 sm:px-12 sm:py-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+      {/* Hero: the blueprint panel with this service's part of the site lit, pulled up under the floating nav */}
+      <section className="plan-panel -mt-[5.5rem] rounded-b-[var(--radius-sheet)] overflow-hidden">
+        <div className="wrap pt-[7rem] pb-10 md:pb-14 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
           <div>
-            <div className="w-12 h-12 rounded-lg bg-board text-board-type grid place-items-center [&_svg]:w-6 [&_svg]:h-6">{s.icon}</div>
-            <h1 className="mt-6 text-display-s">{s.title}</h1>
-            <p className="mt-5 text-lg text-muted max-w-[40rem]">{s.intro}</p>
+            <nav aria-label="Breadcrumb" className="text-[0.9rem] text-ink-2">
+              <Link href="/" className="hover:underline">Home</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <Link href="/business-solutions" className="hover:underline">Services</Link>
+            </nav>
+            <h1 className="hero-h1 mt-6 max-w-[16ch]">{s.title}</h1>
+            <p className="mt-6 text-lg text-ink-2 max-w-[40rem]">{s.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/contact?service=${s.slug}`} className="btn btn-primary">Request a quote</Link>
+              <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet num">Call {companyInfo.phone.main}</a>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href={`/contact?service=${s.slug}`} className="btn btn-primary">Request a quote</Link>
-            <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet num">Call {companyInfo.phone.main}</a>
-          </div>
-        </div>
+          <BuildingPlan active={zoneFor(s.slug)} label={`Site plan with the part ${s.title.toLowerCase()} covers highlighted`} className="max-w-[36rem] justify-self-center" />
         </div>
       </section>
 

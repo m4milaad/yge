@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Facility services and office supplies in Srinagar, Jammu and Kashmir.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B2C27',
-    theme_color: '#0B2C27',
+    background_color: '#F5F3EE',
+    theme_color: '#1C1D1A',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/brand/yge-primary.png', sizes: '1024x1024', type: 'image/png' },

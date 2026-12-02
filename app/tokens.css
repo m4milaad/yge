@@ -16,42 +16,45 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
-  --color-paper: oklch(97.6% 0.006 150); /* mint white page */
-  --color-paper-2: oklch(95% 0.011 155);
-  --color-paper-3: oklch(91.5% 0.016 155);
-  --color-ink: oklch(30% 0.05 176); /* forest */
-  --color-ink-2: oklch(36% 0.06 176);
-  --color-muted: oklch(46% 0.025 176);
-  --color-rule: oklch(91% 0.012 160);
-  --color-rule-2: oklch(84% 0.018 160);
-  --color-accent: oklch(91% 0.17 118); /* lime signal: glows and dots, never text on white */
-  --color-accent-ink: oklch(30% 0.05 176);
-  --color-focus: oklch(30% 0.05 176);
-  --color-cotton: oklch(100% 0 0);
-  --color-desk: oklch(95.6% 0.013 155);
-  --color-board: oklch(25% 0.045 178); /* deep forest backdrop */
-  --color-board-2: oklch(38% 0.065 176);
-  --color-board-type: oklch(98.5% 0.008 130);
-  --color-board-muted: oklch(82% 0.03 160);
-  --color-glow: oklch(93% 0.16 118);
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: oklch(96.8% 0.005 85); /* warm stone white */
+  --color-paper-2: oklch(94% 0.007 85);
+  --color-paper-3: oklch(90.5% 0.009 85);
+  --color-ink: oklch(21% 0.006 100); /* graphite */
+  --color-ink-2: oklch(31% 0.006 100);
+  --color-muted: oklch(49% 0.008 90);
+  --color-rule: oklch(89% 0.007 85);
+  --color-rule-2: oklch(81% 0.009 85);
+  --color-accent: oklch(86% 0.165 92); /* safety yellow: hi-vis vests, hard hats, the lit zone */
+  --color-accent-2: oklch(76% 0.16 80);
+  --color-accent-ink: oklch(21% 0.006 100);
+  --color-focus: oklch(21% 0.006 100);
+  --color-cotton: oklch(99.4% 0.002 85);
+  --color-desk: oklch(94% 0.007 85);
+  --color-plan: oklch(90.5% 0.022 235); /* blueprint sky behind the drawing */
+  --color-plan-2: oklch(84% 0.03 235);
+  --color-board: oklch(21% 0.006 100);
+  --color-board-2: oklch(28% 0.006 100);
+  --color-board-type: oklch(97% 0.005 85);
+  --color-board-muted: oklch(74% 0.008 85);
+  --color-glow: oklch(86% 0.165 92);
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --radius-card: 999px;
   --radius-input: 14px;
-  --radius-stock: 22px;
-  --radius-sheet: 32px;
+  --radius-stock: 24px;
+  --radius-sheet: 40px;
   --radius-groove: 999px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px oklch(25% 0.04 176 / 0.06);
-  --tracking-display: -0.035em;
+  --shadow-card: 0 1px 2px oklch(21% 0.006 100 / 0.06);
+  --tracking-display: -0.02em;
 }
 @theme static {
-  --shadow-stock: 0 1px 2px oklch(25% 0.04 176 / 0.05), 0 8px 24px -12px oklch(25% 0.04 176 / 0.12);
-  --shadow-stock-lift: 0 1px 2px oklch(25% 0.04 176 / 0.06), 0 18px 40px -16px oklch(25% 0.04 176 / 0.22);
-  --shadow-sheet: 0 2px 4px oklch(20% 0.04 176 / 0.06), 0 40px 80px -30px oklch(15% 0.04 176 / 0.45);
+  --shadow-stock: 0 1px 2px oklch(21% 0.006 100 / 0.05), 0 8px 24px -12px oklch(21% 0.006 100 / 0.12);
+  --shadow-stock-lift: 0 1px 2px oklch(21% 0.006 100 / 0.06), 0 18px 40px -16px oklch(21% 0.006 100 / 0.22);
+  --shadow-sheet: 0 2px 4px oklch(21% 0.006 100 / 0.06), 0 40px 80px -30px oklch(15% 0.006 100 / 0.45);
   --shadow-groove: inset 0 0 0 1px var(--color-rule-2);
-  --shadow-deep: 0 10px 24px -12px oklch(15% 0.04 176 / 0.55);
+  --shadow-deep: 0 10px 24px -12px oklch(15% 0.006 100 / 0.55);
 }
 :root {
   --tex-cotton: none;
@@ -69,7 +72,7 @@
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
-  --container: 1280px;
+  --container: 1360px;
   --gutter: 64px;
   --gap-columns: 32px;
   --section-gap-s: 120px;

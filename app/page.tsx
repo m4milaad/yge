@@ -1,7 +1,7 @@
-import { Fragment } from 'react';
 import Link from 'next/link';
 import BusinessNews from '@/components/BusinessNews';
-import Statement from '@/components/Statement';
+import BuildingPlan from '@/components/BuildingPlan';
+import ServicesPlan from '@/components/ServicesPlan';
 import ProductCard from '@/components/ProductCard';
 import { JsonLd, faqPage } from '@/components/JsonLd';
 import { services, featuredProducts, companyInfo, companyFaqs } from '@/data';
@@ -13,125 +13,123 @@ const steps = [
   { title: 'Work order', text: 'Once you sign, we deploy the team and one supervisor answers to you.' },
 ];
 
-const headline = 'Facility services and supplies for Srinagar';
 
 export default function Home() {
-  const { addresses, phone } = companyInfo;
+  const { addresses, phone, stats } = companyInfo;
+  const serviceItems = services.map(({ slug, title, description, link }) => ({ slug, title, description, link }));
+
   return (
     <>
       <JsonLd data={faqPage(companyFaqs)} />
 
-      {/* Hero, statement and forest panel: frames stacked on the forest, pulled up under the floating nav. */}
-      <section className="board -mt-[5.5rem] pt-[6.75rem] pb-12 md:pb-20">
-        <div className="wrap">
-          <div className="sheet glow stack-card flex flex-col justify-between gap-10 px-6 pt-10 pb-6 sm:px-12 sm:pt-14 sm:pb-10">
-            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
-              <div className="min-w-0">
-                <h1 className="max-w-[16ch]" aria-label={headline}>
-                  {headline.split(' ').map((w, i) => (
-                    <Fragment key={i}><span aria-hidden="true" className="word" style={{ ['--i' as string]: i }}>{w}</span>{' '}</Fragment>
-                  ))}
-                </h1>
-                <p className="lead mt-6 text-muted rise" style={{ ['--d' as string]: '650ms' }}>Guards, cleaners, site staff and stationery from one ISO certified company.</p>
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/yge-primary.svg" alt="Yuva Global Enterprises seal" width={136} height={136} className="rise order-first md:order-none w-[120px] h-[120px] md:w-[136px] md:h-[136px]" style={{ ['--d' as string]: '300ms' }} />
-            </div>
+      {/* Hero: the company's name set huge, the site it runs drawn in front of it. Pulled up under the floating nav. */}
+      <section className="plan-panel -mt-[5.5rem] rounded-b-[var(--radius-sheet)] overflow-x-clip">
+        <div className="wrap pt-[6.5rem] pb-8 md:pb-10">
+          <svg className="block w-full select-none" viewBox="0 0 1000 124" aria-hidden="true">
+            <text x="500" y="102" textAnchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs"
+              fontSize="116" fontWeight="600" fontStretch="125%" fontFamily="var(--font-display)" fill="currentColor">
+              YUVA GLOBAL
+            </text>
+          </svg>
 
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-end rise" style={{ ['--d' as string]: '850ms' }}>
-              <div>
-                <p className="text-muted mb-5 max-w-[30ch]">Registered with the bodies that government and institutional buyers check.</p>
-                <div className="flex flex-wrap gap-3">
-                  <Link href="/contact" className="btn btn-primary">Request a quote</Link>
-                  <a href={`tel:${phone.mainTel}`} className="btn btn-quiet num">Call {phone.main}</a>
-                </div>
+          <div className="relative grid gap-3 sm:gap-6 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:items-center">
+            <div className="order-2 lg:order-1 pb-2 lg:pt-10">
+              <h1 className="hero-h1 mt-4 rise" style={{ ['--d' as string]: '650ms' }}>Facility services and supplies for Srinagar</h1>
+              <div className="mt-7 flex flex-wrap gap-3 rise" style={{ ['--d' as string]: '800ms' }}>
+                <Link href="/contact" className="btn btn-primary">Request a quote</Link>
+                <a href={`tel:${phone.mainTel}`} className="btn btn-quiet num">Call {phone.main}</a>
               </div>
-              <dl className="grid-hair grid-cols-2 sm:grid-cols-3">
-                {companyInfo.credentials.map((c) => (
-                  <div key={c.name} className="flex flex-col-reverse justify-end gap-1 px-5 py-4 min-h-[5.5rem]">
-                    <dt className="text-sm text-muted">{c.detail}</dt>
-                    <dd className="font-medium tracking-tight">{c.name}</dd>
+              <dl className="mt-8 grid grid-cols-2 gap-3 max-w-md rise" style={{ ['--d' as string]: '950ms' }}>
+                {[stats[0], stats[2]].map((s) => (
+                  <div key={s.label} className="glass flex flex-col-reverse gap-1 p-4">
+                    <dt className="text-sm text-muted">{s.label}</dt>
+                    <dd className="num text-2xl font-semibold [font-stretch:125%] tracking-tight">{s.value}</dd>
                   </div>
                 ))}
               </dl>
+            </div>
+            <div className="order-1 lg:order-2 relative w-[min(100%,34rem)] max-lg:max-h-[40svh] justify-self-center lg:w-full lg:max-w-[42rem] lg:justify-self-end">
+              <BuildingPlan draw className="block max-lg:max-h-[40svh]" label="Line drawing of an office site: a four-storey block, an event hall, a gate booth, a delivery van and the grounds" />
             </div>
           </div>
-
-          <Statement text="We staff and run the services that keep offices, institutions and government departments in Srinagar working, and we keep them stocked with the supplies they use every day." />
-
-          {/* The forest split panel: what the firm is, beside the seal. */}
-          <section id="about" className="panel-dark grid lg:grid-cols-2 scroll-mt-24" aria-labelledby="about-h">
-            <div className="p-8 sm:p-12 flex flex-col gap-10">
-              <div>
-                <h2 id="about-h">A Srinagar firm, registered and certified</h2>
-                <p className="mt-5 text-board-muted max-w-[46ch] text-lg">
-                  Facility services for offices, institutions and government departments, run by the same team that supplies them.
-                </p>
-              </div>
-              <dl className="register border-t border-board-type/15">
-                {companyInfo.stats.map((s) => (
-                  <div key={s.label} className="grid grid-cols-[8rem_minmax(0,1fr)] items-baseline gap-6 py-5">
-                    <dd className="num text-3xl font-medium tracking-tight">{s.value}</dd>
-                    <dt className="text-board-muted">{s.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="board glow glow-soft relative min-h-[22rem] grid place-items-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/yge-reversed.svg" alt="" width={280} height={280} className="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px]" />
-            </div>
-          </section>
         </div>
       </section>
 
-      {/* The services, one hairline panel */}
-      <section className="section wrap" aria-labelledby="services-h">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      {/* Why buyers pick YGE */}
+      <section className="section wrap" aria-labelledby="why-h">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+          <h2 id="why-h" className="tag self-start">Why buyers pick YGE</h2>
           <div>
-            <h2 id="services-h">{services.length} services, one contract</h2>
-            <p className="lead mt-5 text-muted">Hire one service for a single building, or hand us the whole site.</p>
+            <p className="opener">
+              One contract covers the guards, cleaners, canteen and site staff your building needs, and the supplies it runs on.{' '}
+              <span className="soft">One supervisor answers to you, and we are registered on GeM, so government departments can order from us directly.</span>
+            </p>
+            <Link href="/contact" className="btn btn-primary mt-8">Request a quote</Link>
           </div>
-          <Link href="/business-solutions" className="btn btn-quiet">Compare all services</Link>
         </div>
-        <ul className="grid-hair mt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link href={s.link} className="group flex h-full gap-4 p-6 transition-colors hover:bg-paper">
-                <span className="tile shrink-0">{s.icon}</span>
-                <span className="min-w-0">
-                  <span className="block text-lg font-medium tracking-tight group-hover:underline underline-offset-4 decoration-1">{s.title}</span>
-                  <span className="mt-1 block text-[0.95rem] text-muted">{s.description}</span>
-                </span>
-              </Link>
-            </li>
+        <dl className="grid-hair mt-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          {companyInfo.credentials.map((c) => (
+            <div key={c.name} className="flex flex-col-reverse justify-end gap-2 p-5 min-h-[8.5rem]">
+              <dt className="text-sm text-muted">{c.detail}</dt>
+              <dd className="text-lg font-semibold [font-stretch:115%] tracking-tight leading-tight">{c.name}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
 
-      {/* How a contract starts: a real sequence, so it is numbered */}
-      <section className="desk section" aria-labelledby="steps-h">
+      {/* The services, on the site plan */}
+      <section className="section wrap pt-0" aria-labelledby="services-h">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 mb-12">
+          <h2 id="services-h" className="tag self-start">{services.length} services, one site</h2>
+          <p className="opener">
+            Every part of the building you hand over has a service behind it.{' '}
+            <span className="soft">Hire one, or give us the whole site under a single contract.</span>
+          </p>
+        </div>
+        <ServicesPlan items={serviceItems} />
+        <Link href="/business-solutions" className="btn btn-quiet mt-10">Compare all services</Link>
+      </section>
+
+      {/* How a contract starts: a real sequence, on a snap rail */}
+      <section className="desk section rounded-t-[var(--radius-sheet)]" aria-labelledby="steps-h">
         <div className="wrap">
-          <h2 id="steps-h">How a contract starts</h2>
-          <ol className="grid-hair mt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 mb-12">
+            <h2 id="steps-h" className="tag self-start">How a contract starts</h2>
+            <p className="opener">
+              From your first call to a team on site, in four steps.{' '}
+              <span className="soft">You see the scope and the staff numbers in writing before you sign.</span>
+            </p>
+          </div>
+          <ol className="rail" aria-label="Steps">
             {steps.map((s, i) => (
-              <li key={s.title} className="p-7 flex flex-col gap-3 min-h-[14rem]">
-                <span className="num grid place-items-center w-9 h-9 rounded-full bg-ink text-board-type text-sm font-medium">{i + 1}</span>
-                <h3 className="mt-6">{s.title}</h3>
-                <p className="text-muted">{s.text}</p>
+              <li key={s.title} className="stock grid gap-6 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] min-h-[18rem]">
+                <div className="plan-panel rounded-[18px] grid place-items-center min-h-[10rem]">
+                  <span className="num text-[6rem] leading-none font-semibold [font-stretch:125%] tracking-tighter">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="p-3 sm:p-5 flex flex-col">
+                  <h3 className="text-2xl">{s.title}</h3>
+                  <p className="mt-auto pt-8 text-muted max-w-[40ch]">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
+          <p className="mt-4 text-sm text-muted">Scroll sideways for all four steps.</p>
         </div>
       </section>
 
       {/* From the shop */}
       <section className="section wrap" aria-labelledby="shop-h">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="shop-h">Stationery for offices and schools</h2>
-          <Link href="/shop/all" className="link">See all products</Link>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 mb-12">
+          <h2 id="shop-h" className="tag self-start">Stationery for offices and schools</h2>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <p className="opener">
+              The same team keeps your offices stocked.{' '}
+              <span className="soft">Order online, or send us a bulk list.</span>
+            </p>
+            <Link href="/shop/all" className="btn btn-quiet">See all products</Link>
+          </div>
         </div>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featuredProducts.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
@@ -139,7 +137,7 @@ export default function Home() {
       {/* Questions: answers written to be quoted by search and AI assistants */}
       <section id="faq" className="section wrap border-t border-rule" aria-labelledby="faq-h">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <h2 id="faq-h">Questions buyers ask</h2>
+          <h2 id="faq-h" className="tag self-start">Questions buyers ask</h2>
           <div className="register border-y border-rule">
             {companyFaqs.map((f) => (
               <details key={f.q} className="group">
@@ -156,29 +154,27 @@ export default function Home() {
 
       <BusinessNews />
 
-      {/* Close: the frame again, now holding the two offices */}
-      <section className="board pt-[var(--section-gap-s)]" aria-labelledby="close-h">
-        <div className="wrap">
-          <div className="sheet glow glow-soft px-6 py-10 sm:px-12 sm:py-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16 lg:items-end">
-            <div>
-              <h2 id="close-h">Tell us what your site needs</h2>
-              <p className="lead mt-5 text-muted">We reply to quote requests within 24 hours.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn btn-primary">Request a quote</Link>
-                <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">WhatsApp us</a>
-              </div>
+      {/* Close: graphite band with the two offices, running into the footer */}
+      <section id="about" className="board rounded-t-[var(--radius-sheet)] pt-[var(--section-gap-s)] pb-16 scroll-mt-24" aria-labelledby="close-h">
+        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
+          <div>
+            <h2 id="close-h">Tell us what your site needs</h2>
+            <p className="lead mt-5 text-board-muted">A Srinagar firm, registered and certified. We reply to quote requests within 24 hours.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-primary">Request a quote</Link>
+              <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">WhatsApp us</a>
             </div>
-            <div className="grid-hair sm:grid-cols-2">
-              {[{ a: addresses.main, tel: phone.mainTel }, { a: addresses.branch, tel: phone.branchTel }].map(({ a, tel }) => (
-                <address key={a.label} className="not-italic p-6 flex flex-col gap-2">
-                  <h3>{a.label}</h3>
-                  <p className="text-muted">{a.street}, {a.locality} {a.postalCode}</p>
-                  <a href={`tel:${tel}`} className="link num mt-3">{a.phone}</a>
-                  <a href={`mailto:${companyInfo.email}`} className="link">{companyInfo.email}</a>
-                  <a href={a.mapLink} target="_blank" rel="noopener noreferrer" className="text-muted underline underline-offset-4 mt-auto pt-3">Open in Google Maps</a>
-                </address>
-              ))}
-            </div>
+          </div>
+          <div className="grid-hair sm:grid-cols-2 self-start">
+            {[{ a: addresses.main, tel: phone.mainTel }, { a: addresses.branch, tel: phone.branchTel }].map(({ a, tel }) => (
+              <address key={a.label} className="not-italic p-6 flex flex-col gap-2">
+                <h3>{a.label}</h3>
+                <p className="text-board-muted">{a.street}, {a.locality} {a.postalCode}</p>
+                <a href={`tel:${tel}`} className="link num mt-3">{a.phone}</a>
+                <a href={`mailto:${companyInfo.email}`} className="link">{companyInfo.email}</a>
+                <a href={a.mapLink} target="_blank" rel="noopener noreferrer" className="text-board-muted underline underline-offset-4 mt-auto pt-3">Open in Google Maps</a>
+              </address>
+            ))}
           </div>
         </div>
       </section>

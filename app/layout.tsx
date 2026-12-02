@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -7,7 +7,7 @@ import { CartProvider } from '@/context/CartContext';
 import { JsonLd, organization } from '@/components/JsonLd';
 import { SITE_URL, services } from '@/data';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 
 const description =
   'Facility management, security guards, mechanized cleaning, manpower and bulk office supplies in Srinagar, J&K. ISO 9001:2015 certified and registered on GeM.';
@@ -50,11 +50,11 @@ export const metadata: Metadata = {
   other: { 'geo.region': 'IN-JK', 'geo.placename': 'Srinagar' },
 };
 
-export const viewport: Viewport = { themeColor: '#0B2C27' };
+export const viewport: Viewport = { themeColor: '#F5F3EE' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={geist.variable}>
+    <html lang="en-IN" className={archivo.variable}>
       <body className="min-h-screen flex flex-col">
         <JsonLd data={organization(services.map((s) => s.title))} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-cotton focus:px-4 focus:py-2 focus:rounded-lg">
