@@ -1,20 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Shop Stationery, Office & School Supplies Online",
+  title: 'Shop Stationery, Office and School Supplies Online',
   description:
-    "Browse and buy premium stationery, office essentials, school supplies, notebooks, pens, desk organisers, and more from Yuva Global Enterprises — Srinagar's trusted supplier.",
+    'Buy notebooks, pens, art supplies, desk organisers, geometry boxes and school bags from Yuva Global Enterprises in Srinagar. Bulk rates for offices and schools.',
+  alternates: { canonical: '/shop/all' },
   openGraph: {
-    title: "Shop Online — Yuva Global Enterprises",
-    description:
-      "Premium stationery, office essentials, and school supplies available online from Yuva Global Enterprises, Srinagar.",
+    title: 'Shop | Yuva Global Enterprises, Srinagar',
+    description: 'Stationery, office essentials and school supplies from a Srinagar supplier.',
+    url: '/shop/all',
   },
 };
 
-export default function ShopLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

@@ -2,43 +2,15 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex items-center justify-center bg-gray-100 p-4 md:p-8 grid-bg relative border-b-4 border-black">
-      <div className="absolute inset-0 pointer-events-none grain-overlay opacity-50"></div>
-
-      <div className="w-full max-w-3xl bg-white border-4 border-black brutal-shadow relative z-10 reveal-scale diagonal-accent p-8 md:p-16 text-center">
-        
-        {/* HUGE 404 TEXT */}
-        <h1 className="font-display font-black text-[120px] sm:text-[180px] leading-[0.8] tracking-tighter uppercase text-black mb-6" style={{ WebkitTextStroke: '4px black', color: 'transparent' }}>
-          404
-        </h1>
-        
-        <div className="inline-block bg-accent text-white font-mono font-bold text-sm uppercase tracking-widest px-4 py-2 border-2 border-black mb-8 rotate-2">
-          CRITICAL ERROR: PAGE NOT FOUND
-        </div>
-
-        <p className="font-mono text-lg mb-8 max-w-xl mx-auto border-l-4 border-black pl-4 text-left font-bold bg-gray-50 p-4">
-          The requested coordinate does not exist within the YGE database. It may have been relocated, deleted, or never existed.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-6 justify-center">
-          <Link href="/" className="brutal-btn bg-black text-white hover:bg-neon hover:text-black">
-            RETURN TO HQ
-          </Link>
-          
-          <Link href="/shop/all" className="brutal-btn bg-white text-black hover:bg-accent hover:text-white">
-            ACCESS DIRECTORY
-          </Link>
-        </div>
-
-        {/* SYSTEM STATUS DECORATION */}
-        <div className="mt-16 pt-8 border-t-4 border-black flex justify-between items-center font-mono text-xs font-bold uppercase tracking-widest text-gray-500">
-          <span>SYS_OP: ERROR</span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-red-500 pulse-dot inline-block"></span>
-            CONNECTION LOST
-          </span>
-        </div>
+    <section className="wrap py-24 md:py-32 max-w-2xl">
+      <p className="font-display font-medium text-6xl text-muted">404</p>
+      <h1 className="mt-4 text-3xl md:text-4xl">This page does not exist</h1>
+      <p className="mt-4 text-lg text-muted">The link may be old, or the address may have a typo. These pages should get you where you were going.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-primary">Home</Link>
+        <Link href="/business-solutions" className="btn btn-quiet">Services</Link>
+        <Link href="/shop/all" className="btn btn-quiet">Shop</Link>
       </div>
-    </div>
+    </section>
   );
 }

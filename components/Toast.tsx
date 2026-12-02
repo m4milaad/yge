@@ -2,42 +2,18 @@
 
 import { useEffect } from 'react';
 
-interface ToastProps {
-  message: string;
-  onClose: () => void;
-}
-
-export default function Toast({ message, onClose }: ToastProps) {
+export default function Toast({ message, onClose }: { message: string; onClose: () => void }) {
   useEffect(() => {
-    const timer = setTimeout(() => {
-      onClose();
-    }, 3000);
-
+    const timer = setTimeout(onClose, 3000);
     return () => clearTimeout(timer);
   }, [onClose]);
 
   return (
-    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] animate-slide-up">
-      <div className="bg-black text-neon border-4 border-neon p-4 brutal-shadow !shadow-neon flex items-center gap-4 min-w-[320px]">
-        <div className="w-8 h-8 bg-neon text-black flex items-center justify-center shrink-0 border-2 border-black">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-            <path strokeLinecap="square" strokeLinejoin="miter" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        
-        <div className="grow font-mono font-bold text-sm tracking-wide uppercase">
-          {message}
-        </div>
-        
-        <button
-          onClick={onClose}
-          className="shrink-0 w-8 h-8 bg-transparent text-neon hover:bg-neon hover:text-black border-2 border-neon hover:border-black flex items-center justify-center transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            <path strokeLinecap="square" strokeLinejoin="miter" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+    <div role="status" className="animate-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-4 rounded-lg bg-board text-board-type pl-5 pr-2 py-2 shadow-[var(--shadow-deep)]">
+      <span className="text-[0.95rem]">{message}</span>
+      <button onClick={onClose} className="w-8 h-8 grid place-items-center rounded hover:bg-ink-2" aria-label="Dismiss">
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
     </div>
   );
 }

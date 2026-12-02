@@ -1,20 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Contact Us — Get a Quote for Facility & Business Services",
+  title: 'Contact Us and Get a Quote',
   description:
-    "Contact Yuva Global Enterprises for facility management, security services, bulk stationery orders, and corporate solutions. Located in Srinagar, J&K. Call +91 9796 3333 22.",
+    'Call 0194-3559824 or +91 97963 33322, WhatsApp or email Yuva Global Enterprises for a quote on facility services or bulk supplies. Offices in Rainawari and Nowgam, Srinagar.',
+  alternates: { canonical: '/contact' },
   openGraph: {
-    title: "Contact Us — Yuva Global Enterprises",
-    description:
-      "Reach out for a free quote on facility management, cleaning, security, and stationery supply services in Srinagar, Jammu & Kashmir.",
+    title: 'Contact Yuva Global Enterprises, Srinagar',
+    description: 'Get a quote for facility services or bulk supplies. We reply within 24 hours.',
+    url: '/contact',
   },
 };
 
-export default function ContactLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

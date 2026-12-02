@@ -56,12 +56,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCartItems((prev) => {
       const existingItem = prev.find((i) => i.id === item.id);
       if (existingItem) {
-        setToastMessage(`${item.name} quantity updated!`);
+        setToastMessage(`${item.name}: quantity updated`);
         return prev.map((i) =>
           i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
         );
       }
-      setToastMessage(`${item.name} added to cart!`);
+      setToastMessage(`${item.name} added to cart`);
       return [...prev, { ...item, quantity: 1 }];
     });
   };

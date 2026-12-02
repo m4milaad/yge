@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Narrative Workflow",
+  "theme": "brand/coral",
+  "axes": "mist/Lato/ink",
+  "hero": "Corridor",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": 0,
+  "entry": "letterhead sheet",
+  "fingerprint": "6906a9",
+  "sections": [
+   "hero",
+   "services index",
+   "steps",
+   "board about+credentials",
+   "shop",
+   "faq",
+   "news",
+   "offices close"
+  ],
+  "signature": "letterhead sheet carrying the YGE seal on a felt desk",
+  "waived": [],
+  "prompt": "redesign YGE site with hallmark and impeccable, brand-kit logo, no photos",
+  "date": "2026-12-02"
+ }
+]

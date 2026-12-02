@@ -1,143 +1,123 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ReactNode } from 'react';
-import { services } from '@/data';
+import { services, getService, companyInfo, SITE_URL } from '@/data';
+import { JsonLd, ORG_ID, breadcrumbs, faqPage } from './JsonLd';
 
-interface ServicePageLayoutProps {
-  title: string;
-  description: string;
-  icon: ReactNode;
-  features: string[];
-  benefits?: string[];
-  children?: ReactNode;
+export function serviceMetadata(slug: string): Metadata {
+  const s = getService(slug);
+  return {
+    title: `${s.title} in Srinagar`,
+    description: `${s.description} From Yuva Global Enterprises, ISO 9001:2015 certified, Srinagar.`,
+    alternates: { canonical: s.link },
+    openGraph: { title: `${s.title} in Srinagar | Yuva Global Enterprises`, description: s.description, url: s.link },
+  };
 }
 
-export default function ServicePageLayout({
-  title,
-  description,
-  icon,
-  features,
-  benefits,
-  children
-}: ServicePageLayoutProps) {
+export default function ServicePageLayout({ slug }: { slug: string }) {
+  const s = getService(slug);
+  const others = services.filter((o) => o.slug !== slug).slice(0, 6);
+
   return (
-    <main className="grow bg-gray-100 flex flex-col">
-      {/* HERO SECTION */}
-      <section className="bg-black text-white border-b-4 border-black relative grain-overlay">
-        <div className="grid lg:grid-cols-[1fr_300px] divide-x-4 divide-white items-stretch min-h-[40vh]">
-          
-          <div className="p-8 md:p-16 flex flex-col justify-center relative z-10">
-            <div className="flex flex-wrap gap-4 mb-8 reveal-up delay-1">
-              <div className="px-4 py-1 bg-neon text-black font-mono font-bold uppercase text-xs tracking-widest brutal-shadow !shadow-white">
-                B2B SERVICE PROTOCOL
-              </div>
+    <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: s.title,
+          serviceType: s.title,
+          description: `${s.description} ${s.intro}`,
+          url: `${SITE_URL}${s.link}`,
+          provider: { '@id': ORG_ID },
+          areaServed: { '@type': 'City', name: 'Srinagar' },
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: `${s.title} scope`,
+            itemListElement: s.scope.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+          },
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: 'Services', path: '/business-solutions' }, { name: s.title, path: s.link }])} />
+      <JsonLd data={faqPage(s.faq)} />
+
+      <section className="desk">
+        <div className="wrap py-10 md:py-14">
+        <nav aria-label="Breadcrumb" className="text-[0.9rem] text-muted">
+          <Link href="/" className="hover:underline">Home</Link>
+          <span className="mx-2" aria-hidden="true">/</span>
+          <Link href="/business-solutions" className="hover:underline">Services</Link>
+        </nav>
+        <div className="sheet mt-6 px-6 py-10 sm:px-12 sm:py-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+          <div>
+            <div className="w-12 h-12 rounded-lg bg-board text-board-type grid place-items-center [&_svg]:w-6 [&_svg]:h-6">{s.icon}</div>
+            <h1 className="mt-6 text-display-s">{s.title}</h1>
+            <p className="mt-5 text-lg text-muted max-w-[40rem]">{s.intro}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href={`/contact?service=${s.slug}`} className="btn btn-primary">Request a quote</Link>
+            <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet num">Call {companyInfo.phone.main}</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap section grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div>
+            <h2>What the service covers</h2>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-x-8">
+              {s.scope.map((item) => (
+                <li key={item} className="flex gap-3 py-3 border-b border-rule">
+                  <svg className="w-5 h-5 mt-0.5 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside className="lg:border-l lg:border-rule lg:pl-12">
+            <h2>Why clients choose us</h2>
+            <ul className="mt-6 space-y-3">
+              {s.strengths.map((item) => (
+                <li key={item} className="pl-4 border-l-2 border-ink">{item}</li>
+              ))}
+            </ul>
+            <p className="mt-8 text-[0.95rem] text-muted">{companyInfo.hours} {companyInfo.emergency}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="wrap section border-t border-rule grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <h2>Questions about {s.title.toLowerCase()}</h2>
+        <div className="divide-y divide-rule border-y border-rule">
+          {s.faq.map((f) => (
+            <div key={f.q} className="py-5">
+              <h3 className="text-[1.2rem]">{f.q}</h3>
+              <p className="mt-2 text-muted max-w-[62ch]">{f.a}</p>
             </div>
-            
-            <h1 className="font-display font-black text-5xl md:text-7xl leading-[0.9] tracking-tighter uppercase mb-6 reveal-up delay-2 text-accent">
-              {title}
-            </h1>
-            
-            <p className="font-mono text-lg leading-relaxed max-w-2xl border-l-4 border-white pl-4 reveal-up delay-3 text-gray-300">
-              {description}
+          ))}
+          <div className="py-5">
+            <h3 className="text-[1.2rem]">How do I get a quote for {s.title.toLowerCase()}?</h3>
+            <p className="mt-2 text-muted max-w-[62ch]">
+              Call {companyInfo.phone.main} or {companyInfo.phone.branch}, message us on WhatsApp, or use the <Link href={`/contact?service=${s.slug}`} className="link">quote form</Link>. We reply within 24 hours.
             </p>
           </div>
-
-          <div className="hidden lg:flex items-center justify-center p-8 border-t-4 lg:border-t-0 border-white relative z-10 bg-white/5">
-            <div className="scale-150 transform">
-              {icon}
-            </div>
-          </div>
-
         </div>
       </section>
 
-      {/* MAIN CONTENT */}
-      <section className="p-8 md:p-16 border-b-4 border-black grid-bg">
-        <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
-          
-          {/* Features */}
-          <div className="reveal-up delay-2">
-            <h2 className="font-display font-black text-4xl uppercase mb-8 border-b-4 border-black pb-4 inline-block">
-              Operational Scope
-            </h2>
-            <div className="flex flex-col gap-4 font-mono font-bold text-sm uppercase">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 border-4 border-black bg-white hover:bg-neon transition-colors brutal-shadow">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center shrink-0 mt-0.5">
-                    {index + 1}
-                  </div>
-                  <span className="leading-relaxed">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Benefits */}
-          {benefits && benefits.length > 0 && (
-            <div className="reveal-up delay-3">
-              <h2 className="font-display font-black text-4xl uppercase mb-8 border-b-4 border-black pb-4 inline-block">
-                Strategic Advantages
-              </h2>
-              <div className="grid grid-cols-2 gap-4 font-mono font-bold text-xs text-center uppercase tracking-widest">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="p-6 border-4 border-black bg-white flex items-center justify-center min-h-[120px] hover:bg-black hover:text-white transition-colors diagonal-accent">
-                    {benefit}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-        </div>
-
-        {/* Optional custom children */}
-        {children && (
-          <div className="max-w-7xl mx-auto mt-12 bg-white border-4 border-black p-8 brutal-shadow">
-            {children}
-          </div>
-        )}
-      </section>
-
-      {/* CTA SECTION */}
-      <section className="bg-accent text-white p-8 md:p-16 text-center border-b-4 border-black grain-overlay relative">
-        <h2 className="font-display font-black text-5xl uppercase mb-6 relative z-10 text-black" style={{ WebkitTextStroke: '2px white' }}>
-          Engage Protocol
-        </h2>
-        <p className="font-mono text-xl mb-8 max-w-2xl mx-auto relative z-10 font-bold">
-          Contact our operations center to deploy {title.toLowerCase()} for your facility.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-6 justify-center relative z-10">
-          <Link href="/contact" className="brutal-btn bg-white text-black hover:bg-black hover:text-white !shadow-[6px_6px_0px_0px_#000]">
-            INITIALIZE CONTACT &rarr;
-          </Link>
-          <Link href="/business-solutions" className="brutal-btn bg-transparent border-white text-white hover:bg-white hover:text-black !shadow-[6px_6px_0px_0px_#fff]">
-            BACK TO DIRECTORY
-          </Link>
+      <section className="desk">
+        <div className="wrap section">
+          <h2>Other services</h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={o.link} className="stock block h-full p-6 group">
+                  <span className="font-semibold text-lg group-hover:underline underline-offset-4">{o.title}</span>
+                  <span className="block text-[0.92rem] text-muted mt-1">{o.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
-      {/* OTHER SERVICES TICKER/GRID */}
-      <section className="p-8 md:p-16 bg-white">
-        <h2 className="font-display font-black text-3xl uppercase mb-8 border-l-8 border-neon pl-4">
-          Adjacent Services
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.filter(s => s.title !== title).slice(0, 4).map((service) => (
-            <Link key={service.id} href={service.link} className="border-4 border-black p-6 group hover:bg-black hover:text-white transition-colors hover-lift flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 bg-neon text-black flex items-center justify-center mb-6 border-2 border-black group-hover:bg-accent group-hover:text-white group-hover:border-white transition-colors">
-                  <div className="scale-75">{service.icon}</div>
-                </div>
-                <h3 className="font-display font-black text-xl uppercase mb-2 leading-tight">
-                  {service.title}
-                </h3>
-              </div>
-              <div className="font-mono font-bold text-xs uppercase tracking-widest mt-4 opacity-0 group-hover:opacity-100 transition-opacity text-neon">
-                VIEW &rarr;
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </main>
+    </>
   );
 }

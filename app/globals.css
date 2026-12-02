@@ -1,336 +1,315 @@
+/* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: custom (by request: the Pinterest "Augment" hero as reference) · redesign: full · job: hire · hero: Frame (white frame floating on a forest backdrop) · nav: floating pill · footer: forest mast · imagery: none · signature: the hero frame lit by a slow lime glow, its credentials set in a hairline grid
+ * axes: forest/lime/Geist · posture: calm, precise · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, a green B2B look is common; the real credentials in the hairline grid and the YGE seal keep it this company's page */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme {
-  --color-neon: #D1FF00;
-  --color-accent: #FF4500;
-  --color-black: #0F0F0F;
-  --color-white: #FAFAFA;
-  --font-display: var(--font-oswald), sans-serif;
-  --font-mono: var(--font-jetbrains), monospace;
-}
-
-/* Brutalist Base Styles */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  box-sizing: border-box;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-size: 1.0625rem; --display-weight: 500; }
+  h1, h2, h3 { letter-spacing: var(--tracking-display); color: inherit; }
+  h1 { line-height: 1.02; }
+  h3 { letter-spacing: -0.015em; }
 }
 
-body {
-  background-color: #e5e5e5;
-  color: var(--color-black);
+@layer components {
+  /* Layout */
+  .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: var(--section-gap-s); }
+
+  /* Surfaces. Names kept from the old system so every page picks them up. */
+  .desk { background-color: var(--color-desk); }
+  .stock {
+    background-color: var(--color-cotton);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-stock);
+    box-shadow: var(--shadow-stock);
+  }
+  .sheet {
+    background-color: var(--color-cotton);
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-sheet);
+  }
+  /* The forest backdrop: deep green with a teal bloom, like the light behind the hero frame. */
+  .board {
+    background-color: var(--color-board);
+    background-image:
+      radial-gradient(60% 70% at 50% 0%, color-mix(in oklab, var(--color-board-2) 85%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 100% 100%, color-mix(in oklab, var(--color-board-2) 50%, transparent), transparent 70%);
+    color: var(--color-board-type);
+  }
+  .board :focus-visible { outline-color: var(--color-accent); }
+  .groove {
+    background-color: var(--color-paper-2);
+    border-radius: var(--radius-groove);
+    box-shadow: var(--shadow-groove);
+  }
+  a.stock { transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+  a.stock:hover { box-shadow: var(--shadow-stock-lift); border-color: var(--color-rule-2); transform: translateY(-2px); }
+  a.stock:active { box-shadow: var(--shadow-stock); transform: none; }
+
+  /* The hairline grid: one rounded panel split by 1px rules (credentials, services, steps). */
+  .grid-hair {
+    display: grid;
+    gap: 1px;
+    background-color: var(--color-rule);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-stock);
+    overflow: hidden;
+  }
+  .grid-hair > * { background-color: var(--color-cotton); }
+  .board .grid-hair { background-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); border-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); }
+  .board .grid-hair > * { background-color: var(--color-board); }
+
+  /* Lime glow: the light inside the frame. Drifts slowly; still under reduced motion. */
+  .glow { position: relative; isolation: isolate; overflow: hidden; }
+  .glow::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -30% -10% auto -10%;
+    height: 85%;
+    background: radial-gradient(50% 55% at 40% 45%, color-mix(in oklab, var(--color-glow) 80%, transparent), transparent 70%),
+                radial-gradient(35% 45% at 75% 35%, color-mix(in oklab, var(--color-glow) 45%, transparent), transparent 70%);
+    filter: blur(8px);
+    animation: glow-drift 16s var(--ease-in-out) infinite alternate;
+    pointer-events: none;
+  }
+  .glow-soft::before { opacity: 0.55; }
+
+  /* Buttons: pills. The primary carries the lime dot. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--radius-pill);
+    font: 500 var(--text-md)/1 var(--font-body);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn[aria-busy="true"] { cursor: progress; }
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-board-type);
+    padding-right: var(--space-md);
+    box-shadow: var(--shadow-deep);
+  }
+  .btn-primary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent);
+    transition: box-shadow var(--dur-short) var(--ease-out);
+  }
+  .btn-primary:hover { background-color: var(--color-ink-2); }
+  .btn-primary::after { transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  /* The dot swells into a lime bead on hover, as in the reference. */
+  .btn-primary:hover::after { transform: scale(2.2); box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 30%, transparent); }
+  .btn-quiet {
+    background-color: var(--color-cotton);
+    color: var(--color-ink);
+    border-color: var(--color-rule-2);
+  }
+  .btn-quiet:hover { border-color: var(--color-ink); }
+  .btn-on-dark { background-color: var(--color-accent); color: var(--color-accent-ink); }
+  .btn-on-dark:hover { background-color: var(--color-glow); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 20%, transparent); }
+  .btn-on-dark:focus-visible { outline-color: var(--color-board-type); }
+  .board .btn-quiet { background-color: transparent; color: var(--color-board-type); border-color: color-mix(in oklab, var(--color-board-type) 30%, transparent); }
+  .board .btn-quiet:hover { border-color: var(--color-board-type); }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .icon-btn:hover { background-color: var(--color-paper-2); }
+
+  /* Text links */
+  .link {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule-2);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
+  }
+  .link:hover { text-decoration-color: var(--color-ink); }
+  .board .link { color: var(--color-board-type); text-decoration-color: color-mix(in oklab, var(--color-board-type) 35%, transparent); }
+  .board .link:hover { text-decoration-color: var(--color-accent); }
+
+  /* Fields */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--color-rule-2);
+    border-radius: var(--radius-input);
+    background-color: var(--color-cotton);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-md);
+    color: var(--color-ink);
+    transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  }
+  .field::placeholder { color: var(--color-muted); }
+  .field:hover { border-color: var(--color-muted); }
+  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 55%, transparent); }
+  .field[aria-invalid="true"] { border-color: var(--color-error); }
+  .field:disabled { opacity: 0.55; cursor: not-allowed; }
+  .label { display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-xs); color: var(--color-ink); }
+
+  /* Tabs in a pill track */
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+    transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  }
+  .tab:hover { color: var(--color-ink); }
+  .tab[aria-current="page"] { background-color: var(--color-ink); color: var(--color-board-type); }
+
+  /* Ruled rows */
+  .register > * + * { border-top: 1px solid var(--color-rule); }
+  .board .register > * + * { border-top-color: color-mix(in oklab, var(--color-board-type) 16%, transparent); }
+
+  /* A white frame on the forest goes back to ink on white. Same specificity as the .board rules, declared later. */
+  .sheet { color: var(--color-ink); }
+  .sheet .grid-hair { background-color: var(--color-rule); border-color: var(--color-rule); }
+  .sheet .grid-hair > * { background-color: var(--color-cotton); }
+  .sheet .btn-quiet { background-color: var(--color-cotton); color: var(--color-ink); border-color: var(--color-rule-2); }
+  .sheet .btn-quiet:hover { border-color: var(--color-ink); }
+  .sheet .link { color: var(--color-ink); text-decoration-color: var(--color-rule-2); }
+  .sheet :focus-visible { outline-color: var(--color-focus); }
+
+  /* Small icon tile for service icons */
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-accent) 45%, var(--color-cotton));
+    color: var(--color-ink);
+  }
 }
 
-::selection {
-  background-color: var(--color-neon);
-  color: #000;
+/* Frames on the forest (home page). The hero fills the first screen; the statement pins under the nav while its words light up.
+   Only on large, tall screens; elsewhere they simply scroll. */
+.stack-card { position: relative; }
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .stack-card { min-height: calc(100svh - 7rem); }
+  .statement-track { height: 190svh; }
+  .statement-track > .statement { position: sticky; top: 5.5rem; }
 }
 
-::-webkit-scrollbar {
-  width: 12px;
-}
-::-webkit-scrollbar-track {
-  background: #fff;
-  border-left: 2px solid #000;
-}
-::-webkit-scrollbar-thumb {
-  background: #000;
-}
+/* Headline words arrive one by one: fade, un-blur, rise. Content is visible without the animation. */
+.word { display: inline-block; animation: word-in 900ms var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
+@keyframes word-in { from { opacity: 0; filter: blur(10px); transform: translateY(0.35em); } to { opacity: 1; filter: none; transform: none; } }
+.rise { animation: rise-in 800ms var(--ease-out) both; animation-delay: var(--d, 600ms); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Utilities */
-.brutal-border {
-  border: 4px solid #000;
-}
-
-.brutal-border-b {
-  border-bottom: 4px solid #000;
-}
-
-.brutal-border-t {
-  border-top: 4px solid #000;
-}
-
-.brutal-shadow {
-  box-shadow: 8px 8px 0px 0px #000;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.brutal-shadow:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 6px 6px 0px 0px #000;
-}
-.brutal-shadow:active {
-  transform: translate(8px, 8px);
-  box-shadow: 0px 0px 0px 0px #000;
-}
-
-.brutal-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 1rem 2rem;
-  background-color: var(--color-neon);
-  color: #000;
-  border: 4px solid #000;
-  box-shadow: 6px 6px 0px 0px #000;
-  transition: all 0.1s ease-out;
-  cursor: pointer;
-}
-
-.brutal-btn:hover {
-  background-color: var(--color-accent);
-  color: #fff;
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px 0px #000;
-}
-
-.brutal-btn:active {
-  transform: translate(6px, 6px);
-  box-shadow: 0px 0px 0px 0px #000;
-}
-
-/* ── Marquee ─────────────────────────── */
-.marquee-container {
+/* The statement: lime spreads through the frame, words light up with scroll progress --p (0 to 1). */
+.statement {
+  --p: 1;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  white-space: nowrap;
-  background: #000;
-  color: var(--color-neon);
-  border-top: 4px solid #000;
-  border-bottom: 4px solid #000;
-  padding: 0.5rem 0;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 7rem);
+  padding: var(--space-2xl) var(--gutter);
+  margin-top: var(--space-lg);
+}
+.statement::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40%;
+  background: radial-gradient(closest-side, var(--color-glow) 55%, color-mix(in oklab, var(--color-glow) 40%, transparent) 80%, transparent);
+  transform: translateY(-20%) scale(calc(0.35 + var(--p) * 1.1));
+  opacity: calc(0.35 + var(--p) * 0.65);
+}
+.statement-text {
+  max-width: 24ch;
+  text-align: center;
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.statement-word {
+  --w: clamp(0, var(--p) * var(--n) * 1.4 - var(--i), 1);
+  opacity: calc(0.18 + var(--w) * 0.82);
+  filter: blur(calc((1 - var(--w)) * 4px));
 }
 
-.marquee-content {
-  display: inline-flex;
-  align-items: center;
-  padding-left: 100%;
-  animation: marquee 200s linear infinite;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  width: max-content;
-  letter-spacing: 0.05em;
+/* The forest split panel */
+.panel-dark {
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
+  border: 1px solid color-mix(in oklab, var(--color-board-type) 10%, transparent);
+  overflow: hidden;
+  margin-top: var(--space-lg);
 }
+.panel-dark .register > * + * { border-top-color: color-mix(in oklab, var(--color-board-type) 14%, transparent); }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
-}
+/* Nav action that slides in once the hero is passed */
+.nav-cta { transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js > .nav-cta[data-show="false"] { opacity: 0; transform: translateX(12px); pointer-events: none; }
 
-.marquee-container:hover .marquee-content {
-  animation-play-state: paused;
-}
-
-/* ── Grid Background ─────────────────── */
-.grid-bg {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-}
-
-/* ── Dropdown ────────────────────────── */
+/* Desktop dropdown (hover and keyboard) */
 .dropdown-menu {
-  z-index: 100;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  transform: translateY(4px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  transform: translateY(6px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility var(--dur-short);
+}
+.dropdown:hover > .dropdown-menu,
+.dropdown:focus-within > .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+
+@keyframes glow-drift {
+  from { transform: translate3d(-4%, 0, 0) scale(1); }
+  to { transform: translate3d(5%, 6%, 0) scale(1.08); }
 }
 
-/* Bridge the gap between trigger and menu — covers the
-   4px header bottom-border + any rounding artefacts */
-.dropdown-menu::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  left: -8px;
-  width: calc(100% + 16px);
-  height: 24px;
+/* The one reveal: the hero frame rises into place */
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
+.sheet-in { animation: sheet-in 700ms var(--ease-out) both; }
 
-.dropdown:hover > .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+.animate-drawer { animation: drawer-in var(--dur-short) var(--ease-out) both; }
 
-/* Keep menu visible while the cursor is inside it */
-.dropdown-menu:hover {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.animate-toast { animation: toast-in var(--dur-short) var(--ease-out) both; }
 
-/* ── Staggered Page-Load Reveals ─────── */
-@keyframes brutalRevealUp {
-  0% {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes brutalRevealScale {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes brutalSlideLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes brutalStrikeIn {
-  0% {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  100% {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-}
-
-.reveal-up {
-  animation: brutalRevealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.reveal-scale {
-  animation: brutalRevealScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.reveal-slide-left {
-  animation: brutalSlideLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.reveal-strike {
-  animation: brutalStrikeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Stagger delays */
-.delay-1 { animation-delay: 0.08s; }
-.delay-2 { animation-delay: 0.16s; }
-.delay-3 { animation-delay: 0.24s; }
-.delay-4 { animation-delay: 0.32s; }
-.delay-5 { animation-delay: 0.40s; }
-.delay-6 { animation-delay: 0.48s; }
-.delay-7 { animation-delay: 0.56s; }
-.delay-8 { animation-delay: 0.64s; }
-
-/* ── Noise Grain Overlay ─────────────── */
-.grain-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  z-index: 1;
-  mix-blend-mode: multiply;
-}
-
-/* ── Diagonal Accent Line ────────────── */
-.diagonal-accent {
-  position: relative;
-}
-.diagonal-accent::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 80px;
-  height: 80px;
-  border-right: 4px solid var(--color-accent);
-  border-top: 4px solid var(--color-accent);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ── Hover Lift for Cards ────────────── */
-.hover-lift {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
-}
-.hover-lift:hover {
-  transform: translateY(-6px) translateX(-2px);
-  box-shadow: 10px 10px 0px 0px #000;
-}
-
-/* ── Pulsing Dot ─────────────────────── */
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-.pulse-dot {
-  animation: pulseDot 1.5s ease-in-out infinite;
-}
-
-/* ── Custom Scrollbar ────────────────── */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-  border-left: none;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #000;
-}
-
-/* ── Slide-In / Slide-Up Animations ─── */
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-.animate-slide-in-right {
-  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translate(-50%, 20px);
-    opacity: 0;
-  }
-  to {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-}
-.animate-slide-up {
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* ── Focus States ────────────────────── */
-*:focus-visible {
-  outline: 4px solid var(--color-neon);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sheet-in, .animate-drawer, .animate-toast, .glow::before, .word, .rise { animation: none; }
+  .statement-word { opacity: 1; filter: none; }
+  .btn, .tab, a.stock, .dropdown-menu { transition-duration: 0.01ms; }
 }

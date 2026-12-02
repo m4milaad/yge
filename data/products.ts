@@ -15,7 +15,7 @@ export const products: Product[] = [
     name: 'Premium Notebooks',
     price: 199,
     image: '/images/notebooks.png',
-    description: 'High-quality paper, durable covers. Perfect for notes and journaling.',
+    description: 'Thick, smooth paper in a hard cover. For notes, minutes and journals.',
     category: 'stationery',
     rating: 4.8,
     badge: 'Popular'
@@ -25,7 +25,7 @@ export const products: Product[] = [
     name: 'Artist Color Pencils',
     price: 499,
     image: '/images/colorPencils.png',
-    description: 'Vibrant colors, smooth application. Professional-grade art supplies.',
+    description: 'Soft-core pencils that lay down even colour and blend well.',
     category: 'stationery',
     rating: 4.9,
     badge: 'New'
@@ -35,7 +35,7 @@ export const products: Product[] = [
     name: 'Desk Organizers',
     price: 249,
     image: '/images/deskOrganisers.png',
-    description: 'Keep your workspace tidy and organized with style.',
+    description: 'Holds pens, files and small items so the desk stays clear.',
     category: 'office',
     rating: 4.7,
     badge: 'Trending'
@@ -45,7 +45,7 @@ export const products: Product[] = [
     name: 'School Backpacks',
     price: 799,
     image: '/images/bags.png',
-    description: 'Durable and stylish backpacks for students of all ages.',
+    description: 'Strong stitching and padded straps, sized for school books.',
     category: 'school',
     rating: 5.0,
     badge: 'Best Seller'
@@ -55,7 +55,7 @@ export const products: Product[] = [
     name: 'Premium Pens Set',
     price: 299,
     image: '/images/notebooks.png',
-    description: 'Smooth writing experience with premium quality pens.',
+    description: 'Pens that write smoothly without skipping or smudging.',
     category: 'stationery'
   },
   {
@@ -63,7 +63,7 @@ export const products: Product[] = [
     name: 'Art Supplies Kit',
     price: 899,
     image: '/images/colorPencils.png',
-    description: 'Complete art supplies for beginners and professionals.',
+    description: 'Paints, brushes, pencils and paper in one box.',
     category: 'stationery'
   },
   {
@@ -71,7 +71,7 @@ export const products: Product[] = [
     name: 'Sticky Notes Pack',
     price: 149,
     image: '/images/deskOrganisers.png',
-    description: 'Colorful sticky notes for reminders and organization.',
+    description: 'Bright notes that stick firmly and peel off cleanly.',
     category: 'office'
   },
   {
@@ -79,7 +79,7 @@ export const products: Product[] = [
     name: 'Office Supplies Bundle',
     price: 1299,
     image: '/images/deskOrganisers.png',
-    description: 'Complete office essentials in one convenient package.',
+    description: 'Pens, clips, staplers and notepads for a new desk, in one pack.',
     category: 'office'
   },
   {
@@ -87,7 +87,7 @@ export const products: Product[] = [
     name: 'Student Notebook Set',
     price: 299,
     image: '/images/notebooks.png',
-    description: 'Perfect for students with multiple subjects.',
+    description: 'A set of ruled notebooks, one for each subject.',
     category: 'school'
   },
   {
@@ -95,7 +95,7 @@ export const products: Product[] = [
     name: 'Geometry Box',
     price: 199,
     image: '/images/deskOrganisers.png',
-    description: 'Complete geometry tools for students.',
+    description: 'Compass, protractor, set squares, ruler and divider in a metal box.',
     category: 'school'
   },
   {
@@ -103,7 +103,7 @@ export const products: Product[] = [
     name: 'Whiteboard Markers',
     price: 199,
     image: '/images/colorPencils.png',
-    description: 'Vibrant and long-lasting markers for whiteboards.',
+    description: 'Dark, even lines that wipe off cleanly.',
     category: 'office'
   },
   {
@@ -111,7 +111,7 @@ export const products: Product[] = [
     name: 'Art & Craft Set',
     price: 899,
     image: '/images/colorPencils.png',
-    description: 'Complete art supplies for creative projects.',
+    description: 'Coloured paper, glue, scissors and crayons for school projects.',
     category: 'school'
   },
   {
@@ -119,7 +119,7 @@ export const products: Product[] = [
     name: 'File Folders Pack',
     price: 349,
     image: '/images/notebooks.png',
-    description: 'Organize your documents efficiently.',
+    description: 'Sturdy folders for filing and carrying documents.',
     category: 'office'
   },
   {
@@ -127,7 +127,7 @@ export const products: Product[] = [
     name: 'Colored Pencils (36)',
     price: 599,
     image: '/images/colorPencils.png',
-    description: 'Wide color range for all your artistic needs.',
+    description: 'Thirty-six shades in one tin.',
     category: 'stationery'
   }
 ];
@@ -139,55 +139,3 @@ export const featuredProducts: Product[] = products.filter(p => p.badge).slice(0
 export const getProductsByCategory = (category: Product['category']) => {
   return products.filter(p => p.category === category);
 };
-
-// Stationery products
-export const stationeryProducts: Product[] = [
-  {
-    id: 1,
-    name: 'Premium Notebooks',
-    price: 199,
-    image: '/images/notebooks.png',
-    description: 'High-quality paper, durable covers',
-    category: 'stationery'
-  },
-  {
-    id: 2,
-    name: 'Artist Color Pencils (24)',
-    price: 499,
-    image: '/images/colorPencils.png',
-    description: 'Vibrant colors, smooth application',
-    category: 'stationery'
-  },
-  {
-    id: 3,
-    name: 'Desk Organizer',
-    price: 249,
-    image: '/images/deskOrganisers.png',
-    description: 'Keep your workspace tidy',
-    category: 'office'
-  },
-  {
-    id: 4,
-    name: 'Premium Pens Set',
-    price: 299,
-    image: '/images/notebooks.png',
-    description: 'Smooth writing experience',
-    category: 'stationery'
-  },
-  {
-    id: 5,
-    name: 'Art Supplies Kit',
-    price: 899,
-    image: '/images/colorPencils.png',
-    description: 'Complete art supplies for beginners',
-    category: 'stationery'
-  },
-  {
-    id: 6,
-    name: 'Sticky Notes Pack',
-    price: 149,
-    image: '/images/deskOrganisers.png',
-    description: 'Colorful sticky notes for reminders',
-    category: 'office'
-  }
-];

@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Sign Up — Create Your Account",
-  description:
-    "Create a Yuva Global Enterprises account to access B2B pricing, bulk order management, and facility service requests.",
+  title: 'Create an account',
+  description: 'Create a Yuva Global Enterprises account.',
   robots: { index: false, follow: false },
 };
 
-export default function SignupLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }
