@@ -20,6 +20,16 @@ const Chevron = () => (
 
 export default function Header() {
   const [dropdown,setDropdown] = useState<'services'|'shop'|null>(null);
+  const leaveTimer = useRef<number | undefined>(undefined);
+  const hoverMenu = (name: 'services' | 'shop') => {
+    window.clearTimeout(leaveTimer.current);
+    setDropdown(name);
+  };
+  const leaveMenu = (name: 'services' | 'shop') => {
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => setDropdown(current => current === name ? null : current), 160);
+  };
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!dropdown) return;
@@ -75,7 +85,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 mx-auto" aria-label="Main" ref={nav} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setDropdown(null)}} onClick={e=>{if((e.target as Element).closest('a'))setDropdown(null)}}>
-          <div className="dropdown relative" onPointerLeave={e => { if (e.pointerType === 'mouse') setDropdown(null); }}>
+          <div className="dropdown relative" onPointerEnter={e => { if (e.pointerType === 'mouse') hoverMenu('services'); }} onPointerLeave={e => { if (e.pointerType === 'mouse') leaveMenu('services'); }}>
             <button type="button" className={navItem} aria-controls="services-links" aria-expanded={dropdown==='services'} onClick={()=>setDropdown(current=>current==='services'?null:'services')}>Services <Chevron /></button>
             <div id="services-links" hidden={dropdown!=='services'} className="dropdown-menu absolute right-0 top-full pt-3 w-[36rem]">
               <div className="sheet p-3 grid grid-cols-2 gap-x-2">
@@ -90,7 +100,7 @@ export default function Header() {
               </div>
             </div>
           </div>
-          <div className="dropdown relative" onPointerLeave={e => { if (e.pointerType === 'mouse') setDropdown(null); }}>
+          <div className="dropdown relative" onPointerEnter={e => { if (e.pointerType === 'mouse') hoverMenu('shop'); }} onPointerLeave={e => { if (e.pointerType === 'mouse') leaveMenu('shop'); }}>
             <button type="button" className={navItem} aria-controls="shop-links" aria-expanded={dropdown==='shop'} onClick={()=>setDropdown(current=>current==='shop'?null:'shop')}>Shop <Chevron /></button>
             <div id="shop-links" hidden={dropdown!=='shop'} className="dropdown-menu absolute left-0 top-full pt-3 w-60">
               <div className="sheet p-2 flex flex-col">

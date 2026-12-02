@@ -18,7 +18,7 @@ const positions: Record<string, Point> = {
   'event-management': [5.2, 0, 3.1],
   'corporate-gifting': [1.9, 0, 0.15],
   'facility-management': [-5.7, 0, 1.75],
-  'mechanized-cleaning': [-5.6, 0, 4.7],
+  'mechanized-cleaning': [1.6, 0, 4.65],
   'pest-control': [-7.7, 0, 7.6],
 };
 

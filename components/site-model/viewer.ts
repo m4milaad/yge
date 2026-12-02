@@ -46,11 +46,13 @@ export async function createSiteViewer(host: HTMLDivElement) {
     aim = center.clone(),
     goal = center.clone();
   const direction = new T.Vector3(0.78, 0.68, 1.35).normalize();
-  // Keep the roof and the nearest plinth corner inside the frame even when focusing on the gate.
+  // Frame the buildings and gate. The outer edge of the paving can bleed offscreen.
   const right = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), direction).normalize();
   const up = new T.Vector3().crossVectors(direction, right);
   const bounds = [
-    ...[-12.5, 12.5].flatMap((x) => [-8.5, 10.5].map((z) => new T.Vector3(x, -0.55, z))),
+    new T.Vector3(-11.8, 0, 4.8),
+    new T.Vector3(10.55, 0, 9),
+    new T.Vector3(11.2, 0, -6.1),
     ...[-10.2, 0.2].flatMap((x) => [-6.7, -0.1].map((z) => new T.Vector3(x, 12.6, z))),
     new T.Vector3(-9.1, 13.8, -5.6),
     new T.Vector3(-4, 14.5, -2.2),
@@ -58,7 +60,7 @@ export async function createSiteViewer(host: HTMLDivElement) {
   ];
   const limits = (axis: T.Vector3) => {
     const values = bounds.map((p) => p.dot(axis));
-    return [Math.min(...values) - 0.65, Math.max(...values) + 0.65];
+    return [Math.min(...values) - 0.38, Math.max(...values) + 0.38];
   };
   const horizontal = limits(right),
     vertical = limits(up);
@@ -94,6 +96,13 @@ export async function createSiteViewer(host: HTMLDivElement) {
         axis,
         T.MathUtils.clamp(current, range[1] - half, range[0] + half) - current,
       );
+    }
+    const cleaningZoom = 1.6;
+    const targetZoom = service === 'mechanized-cleaning' ? cleaningZoom : 1;
+    camera.zoom += (targetZoom - camera.zoom) * blend;
+    // Shift the closer view toward the work area at the same rate as the zoom.
+    if (camera.zoom > 1) {
+      focus.lerp(campus.target('mechanized-cleaning'), (camera.zoom - 1) / (cleaningZoom - 1) * .72);
     }
     camera.position.copy(direction).multiplyScalar(44).add(focus);
     camera.lookAt(focus);
@@ -138,8 +147,8 @@ export async function createSiteViewer(host: HTMLDivElement) {
   return {
     show(next: string) {
       service = next;
-      goal.copy(center).lerp(campus.target(service), 0.13);
-      desiredWidth = 34.8;
+      goal.copy(center).lerp(campus.target(service), 0.18);
+      desiredWidth = 31.2;
       resize();
       play();
     },

@@ -151,41 +151,47 @@ export function buildOutdoor(root: T.Group, service: string): Build {
     target = [0.44, 0.93, 0.03];
     direction = [-0.48, 0.49, 1];
   } else if (service === 'mechanized-cleaning') {
-    const cleaner = person(root, 0.02, 0, 0.3, { shirt: c.sage, yaw: -0.18 });
-    const broom = group(root, 0.2, 1.08, 0.64);
-    rod(broom, [0.12, 0.43, 0], [-0.3, -0.89, 0.15], 0.032, 0x9b7653);
-    box(broom, [-0.31, -0.91, 0.15], [0.46, 0.09, 0.13], 0x896644);
-    for (let i = 0; i < 15; i++)
-      rod(broom, [-0.52 + i * 0.031, -0.94, 0.16], [-0.57 + i * 0.038, -1.07, 0.21], 0.016, 0xb69a64);
-    const dust = Array.from({ length: 16 }, (_, i) =>
-      ball(root, [0, 0, 0], [0.018 + (i % 3) * 0.012, 0.022, 0.026], i % 2 ? 0xa79c84 : 0xbcae93),
-    );
-    ticks.push((t) => {
-      const u = cycle(t, 2.2),
-        s = ease(0.12, 0.54, u) * (1 - ease(0.64, 0.99, u));
-      broom.position.x = 0.6 - 0.98 * s;
-      broom.rotation.z = -0.19 + 0.28 * s;
-      const bristleX = broom.rotation.z > 0 ? -0.57 : -0.038;
-      broom.position.y =
-        1.07 * Math.cos(broom.rotation.z) -
-        bristleX * Math.sin(broom.rotation.z) +
-        0.015 +
-        0.095 * ease(0.63, 0.78, u) * (1 - ease(0.84, 0.99, u));
-      cleaner.touch(0, broom.localToWorld(new T.Vector3(-0.02, 0.14, 0.035)));
-      cleaner.touch(1, broom.localToWorld(new T.Vector3(0.075, 0.32, 0.015)));
-      dust.forEach((d, i) => {
-        const k = (u - 0.31 - (i % 4) * 0.024) / 0.44;
-        d.visible = k > 0 && k < 1;
-        d.position.set(
-          -0.18 - k * (0.64 + (i % 5) * 0.11),
-          0.035 + Math.sin(k * Math.PI) * (0.08 + (i % 4) * 0.043),
-          0.84 + (i % 3) * 0.065,
-        );
-        d.scale.setScalar(0.033 * Math.max(0, 1 - k));
-      });
+    const pass = group(root);
+    pass.rotation.y = 1.16;
+    const cleaner = person(pass, 0, 0, -0.7, { shirt: c.sage });
+    const machine = group(pass, 0, 0, 0.27);
+    const tank = 0x35747a;
+    box(machine, [0, 0.28, 0.02], [0.67, 0.22, 0.94], c.trim);
+    box(machine, [0, 0.58, 0.03], [0.61, 0.48, 0.71], tank);
+    ball(machine, [0, 0.81, 0.04], [0.65, 0.21, 0.75], tank);
+    tube(machine, [0, 0.905, 0.13], [0.22, 0.04, 0.22], c.trim);
+    const brush = group(machine, 0, 0.043, 0.4);
+    tube(brush, [0, 0, 0], [0.76, 0.08, 0.76], 0x85765c);
+    for (let i = 0; i < 12; i++) {
+      const angle = (i * Math.PI) / 6;
+      box(brush, [0.37 * Math.sin(angle), 0, 0.37 * Math.cos(angle)], [0.045, 0.07, 0.046], 0x574e42);
+    }
+    tube(machine, [0, 0.13, 0.4], [0.83, 0.12, 0.83], c.trim);
+    const wheels = [-1, 1].map((side) => {
+      const axle = group(machine, side * 0.34, 0.145, -0.2);
+      const tire = tube(axle, [0, 0, 0], [0.29, 0.09, 0.29], c.shoe);
+      tire.rotation.z = Math.PI / 2;
+      tube(axle, [side * 0.05, 0, 0], [0.14, 0.027, 0.14], c.metal).rotation.z = Math.PI / 2;
+      box(axle, [side * 0.069, 0.041, 0], [0.012, 0.058, 0.023], c.cream);
+      rod(machine, [side * 0.23, 0.39, -0.23], [side * 0.23, 1.09, -0.59], 0.028, c.metal);
+      return axle;
     });
-    width = 4.5;
-    target = [-0.07, 0.86, 0.55];
+    rod(machine, [-0.27, 1.09, -0.59], [0.27, 1.09, -0.59], 0.041, c.trim);
+    box(machine, [0, 0.08, -0.43], [0.81, 0.058, 0.085], 0x8f6353);
+    const grips = [new T.Vector3(-0.21, 1.09, -0.59), new T.Vector3(0.21, 1.09, -0.59)];
+    ticks.push((t) => {
+      const phase = (t * Math.PI) / 4;
+      const distance = -0.75 * Math.cos(phase);
+      pass.position.set(Math.sin(pass.rotation.y) * distance, 0, Math.cos(pass.rotation.y) * distance);
+      cleaner.walk(t, 0.73 * Math.sin(phase));
+      cleaner.head.rotation.x = 0.09;
+      grips.forEach((grip, i) => cleaner.touch(i, machine.localToWorld(grip.clone())));
+      wheels.forEach((wheel) => {
+        wheel.rotation.x = distance / 0.145;
+      });
+      brush.rotation.y = t * 8;
+    });
+    target = [0, 0.82, 0.1];
   } else if (service === 'pest-control') {
     box(root, [-1.48, 0.02, -0.66], [2.85, 0.065, 2.59], 0xa5b391);
     tree(root, -1.47, -0.59);
