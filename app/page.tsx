@@ -37,7 +37,7 @@ export default function Home() {
               <h1 className="hero-h1 mt-4 rise" style={{ ['--d' as string]: '650ms' }}>Facility services and supplies for Srinagar</h1>
               <div className="mt-7 flex flex-wrap gap-3 rise" style={{ ['--d' as string]: '800ms' }}>
                 <Link href="/contact" className="btn btn-primary">Request a quote</Link>
-                <a href={`tel:${phone.mainTel}`} className="btn btn-quiet num">Call {phone.main}</a>
+                <a href={`tel:${phone.branchTel}`} className="btn btn-quiet num">Call {phone.branch}</a>
               </div>
               <dl className="mt-8 grid grid-cols-2 gap-3 max-w-md rise" style={{ ['--d' as string]: '950ms' }}>
                 {[stats[0], stats[2]].map((s) => (
@@ -56,9 +56,9 @@ export default function Home() {
       </section>
 
       {/* Why buyers pick YGE */}
-      <section className="section wrap" aria-labelledby="why-h">
+      <section id="about" className="section wrap scroll-mt-20" aria-labelledby="why-h">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <h2 id="why-h" className="tag self-start">Why buyers pick YGE</h2>
+          <h2 id="why-h" className="tag self-start">About Yuva Global Enterprises</h2>
           <div>
             <p className="opener">
               One contract covers the guards, cleaners, canteen and site staff your building needs, and the supplies it runs on.{' '}
@@ -90,7 +90,7 @@ export default function Home() {
         <Link href="/business-solutions" className="btn btn-quiet mt-10">Compare all services</Link>
       </section>
 
-      {/* How a contract starts: a real sequence, on a snap rail */}
+      {/* How a contract starts */}
       <section className="desk section rounded-t-[var(--radius-sheet)]" aria-labelledby="steps-h">
         <div className="wrap">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 mb-12">
@@ -100,20 +100,19 @@ export default function Home() {
               <span className="soft">You see the scope and the staff numbers in writing before you sign.</span>
             </p>
           </div>
-          <ol className="rail" aria-label="Steps">
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Steps">
             {steps.map((s, i) => (
-              <li key={s.title} className="stock grid gap-6 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] min-h-[18rem]">
-                <div className="plan-panel rounded-[18px] grid place-items-center min-h-[10rem]">
-                  <span className="num text-[6rem] leading-none font-semibold [font-stretch:125%] tracking-tighter">{String(i + 1).padStart(2, '0')}</span>
+              <li key={s.title} className="stock flex flex-col gap-2 p-3">
+                <div className="plan-panel rounded-[18px] grid place-items-center min-h-24">
+                  <span className="num text-5xl leading-none font-semibold [font-stretch:125%] tracking-tighter">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <div className="p-3 sm:p-5 flex flex-col">
                   <h3 className="text-2xl">{s.title}</h3>
-                  <p className="mt-auto pt-8 text-muted max-w-[40ch]">{s.text}</p>
+                  <p className="mt-3 text-muted max-w-[40ch]">{s.text}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-sm text-muted">Scroll sideways for all four steps.</p>
         </div>
       </section>
 
@@ -155,7 +154,7 @@ export default function Home() {
       <BusinessNews />
 
       {/* Close: graphite band with the two offices, running into the footer */}
-      <section id="about" className="board rounded-t-[var(--radius-sheet)] pt-[var(--section-gap-s)] pb-16 scroll-mt-24" aria-labelledby="close-h">
+      <section className="board rounded-t-[var(--radius-sheet)] pt-[var(--section-gap-s)] pb-16 scroll-mt-24" aria-labelledby="close-h">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
           <div>
             <h2 id="close-h">Tell us what your site needs</h2>

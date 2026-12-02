@@ -31,10 +31,10 @@ export default function ContactPage() {
         setResult({ ok: true, text: 'Thanks, your request has been sent. We will reply within 24 hours.' });
         setFormData(empty);
       } else {
-        setResult({ ok: false, text: `The form could not be sent. Please call ${companyInfo.phone.main} or email ${companyInfo.email}.` });
+        setResult({ ok: false, text: `The form could not be sent. Please call ${companyInfo.phone.branch} or email ${companyInfo.email}.` });
       }
     } catch {
-      setResult({ ok: false, text: `The form could not be sent. Check your connection, or call ${companyInfo.phone.main}.` });
+      setResult({ ok: false, text: `The form could not be sent. Check your connection, or call ${companyInfo.phone.branch}.` });
     } finally {
       setIsSubmitting(false);
     }
@@ -59,8 +59,8 @@ export default function ContactPage() {
           <div>
             <h2 className="text-xl">Call or message</h2>
             <ul className="mt-3 space-y-1.5">
+              <li><a href={`tel:${phone.branchTel}`} className="link num text-lg">{phone.branch}</a> <span className="text-muted text-[0.92rem]">orders and WhatsApp</span></li>
               <li><a href={`tel:${phone.mainTel}`} className="link num text-lg">{phone.main}</a> <span className="text-muted text-[0.92rem]">main office</span></li>
-              <li><a href={`tel:${phone.branchTel}`} className="link num text-lg">{phone.branch}</a> <span className="text-muted text-[0.92rem]">branch and WhatsApp</span></li>
               <li><a href={`mailto:${companyInfo.email}`} className="link">{companyInfo.email}</a></li>
             </ul>
             <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-quiet mt-4">Message us on WhatsApp</a>

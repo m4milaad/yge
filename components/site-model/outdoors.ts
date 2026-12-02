@@ -113,13 +113,19 @@ export function buildOutdoor(root: T.Group, service: string): Build {
       const u = cycle(t, 8);
       const a = ease(0.035, 0.32, u),
         b = ease(0.32, 0.57, u);
-      const back = ease(0.76, 0.99, u);
+      const salute = ease(0.53, 0.61, u) * (1 - ease(0.66, 0.75, u));
       const retreat = ease(0.72, 0.89, u),
         turnBack = ease(0.89, 0.99, u);
       guard.root.position.set(-0.37 - 1.25 * a + 1.25 * turnBack, 0, -1.5 + 2.2 * b - 2.2 * retreat);
-      guard.root.rotation.y = b > 0.98 && back < 0.02 ? 0.44 : a < 0.98 ? -1.58 : back > 0.02 ? 2.69 : 0;
-      guard.walk(t, a < 0.98 || b < 0.98 || back > 0.02 ? 0.85 : 0);
-      if (b > 0.98 && back < 0.02) guard.reach(1, 0.7, 0.98);
+      guard.root.rotation.y =
+        -Math.PI / 2 +
+        (Math.PI / 2) * ease(0.27, 0.35, u) +
+        0.44 * salute +
+        Math.PI * ease(0.64, 0.75, u) -
+        (Math.PI / 2) * ease(0.86, 0.93, u) +
+        Math.PI * ease(0.96, 1, u);
+      guard.walk(t, Math.max(...[a, b, retreat, turnBack].map((k) => Math.sin(Math.PI * k))));
+      guard.reach(1, 0.7 * salute, 0.32 + 0.66 * salute);
     });
     width = 5.8;
     target = [-0.25, 1.05, 0];
@@ -135,7 +141,7 @@ export function buildOutdoor(root: T.Group, service: string): Build {
     rod(driver, [0, 0, 0.02], [0, 0, 0.18], 0.043, 0xc78e43);
     box(driver, [0.034, 0, 0.105], [0.018, 0.022, 0.115], 0x80542d);
     ticks.push((t) => {
-      worker.root.rotation.z = 0.065;
+      worker.root.rotation.z = 0;
       worker.head.rotation.x = 0.32;
       worker.touch(1, root.localToWorld(new T.Vector3(1.14, 0.9, 0.57)));
       driver.rotation.z = t * 4;
@@ -159,7 +165,12 @@ export function buildOutdoor(root: T.Group, service: string): Build {
         s = ease(0.12, 0.54, u) * (1 - ease(0.64, 0.99, u));
       broom.position.x = 0.6 - 0.98 * s;
       broom.rotation.z = -0.19 + 0.28 * s;
-      broom.position.y = 1.075 + 0.095 * ease(0.63, 0.78, u) * (1 - ease(0.84, 0.99, u));
+      const bristleX = broom.rotation.z > 0 ? -0.57 : -0.038;
+      broom.position.y =
+        1.07 * Math.cos(broom.rotation.z) -
+        bristleX * Math.sin(broom.rotation.z) +
+        0.015 +
+        0.095 * ease(0.63, 0.78, u) * (1 - ease(0.84, 0.99, u));
       cleaner.touch(0, broom.localToWorld(new T.Vector3(-0.02, 0.14, 0.035)));
       cleaner.touch(1, broom.localToWorld(new T.Vector3(0.075, 0.32, 0.015)));
       dust.forEach((d, i) => {
@@ -202,7 +213,7 @@ export function buildOutdoor(root: T.Group, service: string): Build {
           0.1 - 0.4 * k + 0.19 * k * Math.cos(a),
         );
         m.scale.setScalar(0.023 + 0.031 * Math.sin(k * Math.PI));
-        m.visible = cycle(t, 4) < 0.78;
+        m.visible = cycle(t, 4) < 0.78 && k > 0.025 && k < 0.975;
       });
     });
     target = [-0.51, 1.16, -0.14];
@@ -242,14 +253,14 @@ export function buildOutdoor(root: T.Group, service: string): Build {
         );
     }
     const guests = [
-      person(root, -1, 0, 1.78, { shirt: 0x886a55 }),
+      person(root, -1, 0, 2.72, { shirt: 0x886a55 }),
       person(root, 1.25, 0, -1.6, { shirt: c.sage }),
     ];
     ticks.push((t) =>
       guests.forEach((p, i) => {
         const s = Math.sin(t * 0.55 + i);
         p.root.position.x = (i ? 1.2 : -1.2) + s * 0.84;
-        p.root.rotation.y = Math.cos(t * 0.55 + i) > 0 ? 1.55 : -1.55;
+        p.root.rotation.y = 1.55 * Math.tanh(4 * Math.cos(t * 0.55 + i));
         p.walk(t + i, Math.abs(Math.cos(t * 0.55 + i)));
       }),
     );
@@ -270,14 +281,16 @@ export function buildOutdoor(root: T.Group, service: string): Build {
         back = ease(0.57, 0.97, u),
         k = out - back;
       porter.root.position.set(-2.4 + 2.31 * k, 0, -2.25 + 3.22 * k);
-      porter.root.rotation.y = 0.63 + Math.PI * ease(0.52, 0.62, u);
+      porter.root.rotation.y = 0.63 + Math.PI * (ease(0.5, 0.59, u) + ease(0.94, 1, u));
       porter.walk(t, Math.min(1, Math.sin(Math.PI * k) * 2));
+      const deposit = ease(0.44, 0.51, u);
+      const destination = porter.root.worldToLocal(loaded.getWorldPosition(new T.Vector3()));
+      parcel.position.set(0, 1.01, 0.37).lerp(destination, deposit);
+      parcel.rotation.y = -porter.root.rotation.y * deposit;
       parcel.visible = u < 0.51;
       loaded.visible = u >= 0.51;
-      if (parcel.visible) {
-        porter.reach(0, 0.5, 1.26);
-        porter.reach(1, 0.5, 1.26);
-      }
+      const carry = 1 - ease(0.49, 0.56, u) + ease(0.94, 1, u);
+      for (const side of [0, 1]) porter.reach(side, 0.5 * carry, 0.32 + 0.94 * carry);
     });
     width = 8.2;
     target = [0.45, 1, 0];
@@ -320,11 +333,13 @@ export function buildOutdoor(root: T.Group, service: string): Build {
       const u = cycle(t, 8),
         move = ease(0.03, 0.4, u) - ease(0.73, 0.99, u);
       manager.root.position.set(-1.65 + 3.02 * move, 0, -1.58 + 0.26 * Math.sin(Math.PI * move));
-      manager.root.rotation.y = u < 0.39 ? 1.49 : u < 0.72 ? 2.62 : -1.55;
+      manager.root.rotation.y =
+        1.49 + 1.13 * ease(0.34, 0.43, u) + 2.11 * ease(0.65, 0.75, u) + 3.04 * ease(0.9, 1, u);
       manager.walk(t, Math.sin(Math.PI * move));
       manager.reach(0, 0.72, 0.98);
-      if (u > 0.39 && u < 0.72) {
-        manager.reach(1, 0.98 + 0.29 * Math.sin((u - 0.39) * 13), 0.75);
+      {
+        const inspect = ease(0.37, 0.45, u) * (1 - ease(0.66, 0.74, u));
+        manager.reach(1, inspect * (0.98 + 0.29 * Math.sin((u - 0.39) * 13)), 0.32 + 0.43 * inspect);
         manager.head.rotation.x = 0.14 * Math.sin(t * 3);
       }
       indicator.visible = u > 0.48 && u < 0.87;

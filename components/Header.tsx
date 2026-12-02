@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { services, companyInfo } from '@/data';
@@ -19,6 +19,29 @@ const Chevron = () => (
 );
 
 export default function Header() {
+  const [dropdown,setDropdown] = useState<'services'|'shop'|null>(null);
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!dropdown) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!nav.current?.contains(event.target as Node)) setDropdown(null);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+        setDropdown(null);
+      }
+    };
+    const close = () => setDropdown(null);
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    window.addEventListener('popstate', close);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+      window.removeEventListener('popstate', close);
+    };
+  }, [dropdown]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -51,10 +74,10 @@ export default function Header() {
           <img src="/brand/yge-horizontal.svg" alt="" width={600} height={144} className="h-9 sm:h-10 w-auto" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1 mx-auto" aria-label="Main">
-          <div className="dropdown relative">
-            <Link href="/business-solutions" className={navItem} aria-haspopup="true">Services <Chevron /></Link>
-            <div className="dropdown-menu absolute right-0 top-full pt-3 w-[36rem]">
+        <nav className="hidden lg:flex items-center gap-1 mx-auto" aria-label="Main" ref={nav} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setDropdown(null)}} onClick={e=>{if((e.target as Element).closest('a'))setDropdown(null)}}>
+          <div className="dropdown relative" onPointerLeave={e => { if (e.pointerType === 'mouse') setDropdown(null); }}>
+            <button type="button" className={navItem} aria-controls="services-links" aria-expanded={dropdown==='services'} onClick={()=>setDropdown(current=>current==='services'?null:'services')}>Services <Chevron /></button>
+            <div id="services-links" hidden={dropdown!=='services'} className="dropdown-menu absolute right-0 top-full pt-3 w-[36rem]">
               <div className="sheet p-3 grid grid-cols-2 gap-x-2">
                 {services.map((s) => (
                   <Link key={s.slug} href={s.link} className="rounded-xl px-3 py-2 text-[0.95rem] hover:bg-paper-2">
@@ -67,9 +90,9 @@ export default function Header() {
               </div>
             </div>
           </div>
-          <div className="dropdown relative">
-            <Link href="/shop/all" className={navItem} aria-haspopup="true">Shop <Chevron /></Link>
-            <div className="dropdown-menu absolute left-0 top-full pt-3 w-60">
+          <div className="dropdown relative" onPointerLeave={e => { if (e.pointerType === 'mouse') setDropdown(null); }}>
+            <button type="button" className={navItem} aria-controls="shop-links" aria-expanded={dropdown==='shop'} onClick={()=>setDropdown(current=>current==='shop'?null:'shop')}>Shop <Chevron /></button>
+            <div id="shop-links" hidden={dropdown!=='shop'} className="dropdown-menu absolute left-0 top-full pt-3 w-60">
               <div className="sheet p-2 flex flex-col">
                 {shopLinks.map((l) => (
                   <Link key={l.href} href={l.href} className="rounded-xl px-3 py-2 text-[0.95rem] hover:bg-paper-2">{l.label}</Link>
@@ -92,7 +115,7 @@ export default function Header() {
             )}
           </button>
           <div className={`hidden md:grid ml-1 items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1 ${scrolled !== null ? 'js' : ''}`}>
-            <a href={`tel:${companyInfo.phone.mainTel}`} className="nav-cta btn btn-quiet num" data-show={!scrolled} tabIndex={scrolled ? -1 : 0} aria-hidden={!!scrolled}>{companyInfo.phone.main}</a>
+            <a href={`tel:${companyInfo.phone.branchTel}`} className="nav-cta btn btn-quiet num" data-show={!scrolled} tabIndex={scrolled ? -1 : 0} aria-hidden={!!scrolled}>{companyInfo.phone.branch}</a>
             {scrolled !== null && <Link href="/contact" className="nav-cta btn btn-primary" data-show={scrolled} tabIndex={scrolled ? 0 : -1} aria-hidden={!scrolled}>Request a quote</Link>}
           </div>
           <button onClick={() => setMenuOpen(!menuOpen)} className="icon-btn lg:hidden" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
@@ -127,7 +150,7 @@ export default function Header() {
               <Link href="/#about" className="text-[1.05rem] py-1">About us</Link>
               <Link href="/login" className="text-[1.05rem] py-1">Sign in</Link>
               <Link href="/contact" className="btn btn-primary mt-2">Request a quote</Link>
-              <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet">Call {companyInfo.phone.main}</a>
+              <a href={`tel:${companyInfo.phone.branchTel}`} className="btn btn-quiet">Call {companyInfo.phone.branch}</a>
             </div>
           </nav>
         </div>

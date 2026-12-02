@@ -291,23 +291,14 @@
 .zone-item:hover, .zone-item[aria-current="true"] { color: var(--color-ink); background-color: var(--color-cotton); }
 .zone-item[aria-current="true"]::before { background-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-ink); }
 
-/* Step rail: horizontal snap */
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(88%, 56rem); gap: var(--space-lg); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-xs); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { scroll-snap-align: start; }
+
+
 
 /* Nav quote button: swaps in after the first screen (hidden only once the script has run) */
 .nav-cta { transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .js > .nav-cta[data-show="false"] { opacity: 0; transform: translateX(12px); pointer-events: none; }
 
-.dropdown-menu {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(6px);
-  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility var(--dur-short);
-}
-.dropdown:hover > .dropdown-menu,
-.dropdown:focus-within > .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.dropdown-menu[hidden] { display: none; }
 
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
 .animate-drawer { animation: drawer-in var(--dur-short) var(--ease-out) both; }

@@ -25,7 +25,7 @@ export default function BusinessSolutions() {
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <Link href="/contact" className="btn btn-primary">Request a quote</Link>
-          <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet num">Call {companyInfo.phone.main}</a>
+          <a href={`tel:${companyInfo.phone.branchTel}`} className="btn btn-quiet num">Call {companyInfo.phone.branch}</a>
         </div>
       </section>
 

@@ -72,7 +72,7 @@ export function buildCampus(scene: T.Scene, glass: T.MeshStandardMaterial) {
   });
   const truck = scene.getObjectByName('parked-truck');
   const event = layers.find((l) => l.service === 'event-management')!;
-  let dressing = 0;
+
   return {
     target(service: string) {
       const layer = layers.find((l) => l.service === service)!;
@@ -96,14 +96,9 @@ export function buildCampus(scene: T.Scene, glass: T.MeshStandardMaterial) {
           layer.build.update(layer.time);
         }
       }
-      const goal = service === 'event-management' ? 1 : 0;
-      dressing = reduced ? goal : T.MathUtils.damp(dressing, goal, 4, dt);
-      event.node.visible = dressing > 0.005;
-      event.node.scale.y = Math.max(0.001, dressing);
-      if (truck) {
-        truck.visible = dressing < 0.995;
-        truck.scale.setScalar(Math.max(0.001, 1 - dressing));
-      }
+      // Event setup and loading are alternate uses of the same forecourt.
+      event.node.visible = service === 'event-management';
+      if (truck) truck.visible = !event.node.visible;
     },
   };
 }

@@ -144,8 +144,8 @@ export function buildRoom(root: T.Group, service: string, glass: T.MeshStandardM
     const visitor = person(root, 0.74, 0, 0.98, { yaw: Math.PI + 0.3, shirt: c.sage });
     ticks.push((t) => {
       const u = cycle(t, 8),
-        arrive = ease(0.08, 0.36, u) * (1 - ease(0.7, 0.91, u));
-      visitor.root.position.set(1.24 - 0.52 * arrive, 0, 1.85 - 0.93 * arrive);
+        arrive = ease(0.26, 0.43, u) * (1 - ease(0.62, 0.78, u));
+      visitor.root.position.set(0.42 - 0.25 * arrive, 0, 2.48 - 1.48 * arrive);
       visitor.walk(t, Math.sin(Math.PI * arrive));
       host.reach(1, 0.8 + 0.22 * Math.sin(t * 3) * arrive, 0.98, -0.48 * arrive);
       host.head.rotation.y = 0.27 * arrive;
@@ -191,7 +191,7 @@ export function buildRoom(root: T.Group, service: string, glass: T.MeshStandardM
       box(file, [0, 0, 0], [0.29, 0.032, 0.38], 0xb58748);
       box(file, [0, 0.02, -0.02], [0.24, 0.016, 0.28], 0xf6f0de);
       ticks.push((t) => {
-        const k = cycle(t, 6);
+        const k = 1 - Math.abs(2 * cycle(t, 12) - 1);
         const pass = ease(0.15, 0.56, k),
           rest = ease(0.62, 0.91, k);
         right.reach(1, 0.91, 0.73 + pass * 0.25);
@@ -203,8 +203,16 @@ export function buildRoom(root: T.Group, service: string, glass: T.MeshStandardM
         );
         file.rotation.z = 0.18 * (1 - pass);
         file.rotation.y = -0.35 + pass * 0.7;
-        if (pass < 0.85) right.touch(0, file.localToWorld(new T.Vector3(0.13, 0.014, 0)));
-        if (pass > 0.25) left.touch(1, file.localToWorld(new T.Vector3(-0.12, 0.014, 0)));
+        const fileRight = file.localToWorld(new T.Vector3(0.13, 0.014, 0));
+        right.touch(
+          0,
+          fileRight.lerp(right.root.localToWorld(new T.Vector3(-0.25, 1, 0.18)), ease(0.62, 0.96, pass)),
+        );
+        const waiting = left.root.localToWorld(new T.Vector3(0.21, 0.85, 0.28));
+        left.touch(
+          1,
+          waiting.lerp(file.localToWorld(new T.Vector3(-0.12, 0.014, 0)), ease(0.05, 0.46, pass)),
+        );
       });
     }
   } else {

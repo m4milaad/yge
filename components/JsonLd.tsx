@@ -40,7 +40,7 @@ export const organization = (serviceNames: string[]) => ({
   logo: `${SITE_URL}/brand/yge-primary.svg`,
   image: `${SITE_URL}/brand/yge-primary.png`,
   email: companyInfo.email,
-  telephone: companyInfo.phone.mainTel,
+  telephone: companyInfo.phone.branchTel,
   priceRange: '₹₹',
   address: {
     '@type': 'PostalAddress',
@@ -75,7 +75,7 @@ export const organization = (serviceNames: string[]) => ({
     { '@type': 'AdministrativeArea', name: 'Jammu and Kashmir' },
   ],
   contactPoint: [
-    { '@type': 'ContactPoint', telephone: companyInfo.phone.mainTel, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Urdu'] },
+    { '@type': 'ContactPoint', telephone: companyInfo.phone.branchTel, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Urdu'] },
     { '@type': 'ContactPoint', telephone: companyInfo.phone.branchTel, contactType: 'sales', areaServed: 'IN' },
   ],
   hasCredential: companyInfo.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: `${c.name}: ${c.detail}` })),

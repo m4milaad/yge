@@ -53,7 +53,7 @@ export default function ServicePageLayout({ slug }: { slug: string }) {
             <p className="mt-6 text-lg text-ink-2 max-w-[40rem]">{s.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/contact?service=${s.slug}`} className="btn btn-primary">Request a quote</Link>
-              <a href={`tel:${companyInfo.phone.mainTel}`} className="btn btn-quiet num">Call {companyInfo.phone.main}</a>
+              <a href={`tel:${companyInfo.phone.branchTel}`} className="btn btn-quiet num">Call {companyInfo.phone.branch}</a>
             </div>
           </div>
           <BuildingPlan active={zoneFor(s.slug)} label={`Site plan with the part ${s.title.toLowerCase()} covers highlighted`} className="max-w-[36rem] justify-self-center" />
@@ -97,7 +97,7 @@ export default function ServicePageLayout({ slug }: { slug: string }) {
           <div className="py-5">
             <h3 className="text-[1.2rem]">How do I get a quote for {s.title.toLowerCase()}?</h3>
             <p className="mt-2 text-muted max-w-[62ch]">
-              Call {companyInfo.phone.main} or {companyInfo.phone.branch}, message us on WhatsApp, or use the <Link href={`/contact?service=${s.slug}`} className="link">quote form</Link>. We reply within 24 hours.
+              Call {companyInfo.phone.branch} or {companyInfo.phone.main}, message us on WhatsApp, or use the <Link href={`/contact?service=${s.slug}`} className="link">quote form</Link>. We reply within 24 hours.
             </p>
           </div>
         </div>

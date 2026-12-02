@@ -15,8 +15,8 @@ export default function Footer() {
           <p className="max-w-[60ch] text-lg leading-relaxed">
             Yuva Global Enterprises, {addresses.main.street}, {addresses.main.locality} {addresses.main.postalCode}.
             Branch at {addresses.branch.street}, {addresses.branch.locality} {addresses.branch.postalCode}.
-            {' '}Telephone <a href={`tel:${phone.mainTel}`} className="link num">{phone.main}</a> and{' '}
-            <a href={`tel:${phone.branchTel}`} className="link num">{phone.branch}</a>, email{' '}
+            {' '}Telephone <a href={`tel:${phone.branchTel}`} className="link num">{phone.branch}</a> and{' '}
+            <a href={`tel:${phone.mainTel}`} className="link num">{phone.main}</a>, email{' '}
             <a href={`mailto:${companyInfo.email}`} className="link">{companyInfo.email}</a>.
           </p>
 

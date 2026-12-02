@@ -69,7 +69,7 @@ export const companyFaqs = [
   },
   {
     q: 'How do I get a quote?',
-    a: 'Call 0194-3559824 or +91 97963 33322, message us on WhatsApp, email YuvaGEntp@gmail.com, or fill in the form on the contact page. We reply to quote requests within 24 hours.',
+    a: 'Call +91 97963 33322 or 0194-3559824, message us on WhatsApp, email YuvaGEntp@gmail.com, or fill in the form on the contact page. We reply to quote requests within 24 hours.',
   },
   {
     q: 'What are your working hours?',
