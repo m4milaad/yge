@@ -36,6 +36,7 @@ export default function LoginPage() {
           {notice && <p role="status" className="rounded-md bg-paper-2 px-4 py-3 text-[0.93rem] text-ink">{notice}</p>}
           <button type="submit" className="btn btn-primary w-full">Sign in</button>
         </form>
+        <Link href="/admin/login" className="link mt-4 inline-block">Admin sign in</Link>
         <p className="mt-6 text-center text-muted">New here? <Link href="/signup" className="link">Create an account</Link></p>
       </div>
     </section>
